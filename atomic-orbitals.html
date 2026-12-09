@@ -93,134 +93,134 @@
     </div>
     <div id="panel">
       <div class="section">
-        <p class="st">????</p>
+        <p class="st">演示场景</p>
         <div class="sceneTabs">
-          <button id="tabAtomic" class="active">????</button>
-          <button id="tabBond">? / ? ??</button>
-          <button id="tabHybrid">sp ??</button>
+          <button id="tabAtomic" class="active">原子轨道</button>
+          <button id="tabBond">σ / π 成键</button>
+          <button id="tabHybrid">sp 杂化</button>
         </div>
-        <div class="small" style="margin-top:6px">????????????? / ???? / ?????</div>
+        <div class="small" style="margin-top:6px">在同一画布中切换：原子轨道 / 成键过程 / 杂化轨道。</div>
       </div>
 
       <div class="section">
-        <p class="st">??????????</p>
+        <p class="st">显示模式（一键切换）</p>
         <div class="seg">
-          <button id="modeCloud" class="active">?????????</button>
-          <button id="modeSurface">?????????????</button>
+          <button id="modeCloud" class="active">电子云模型（点云）</button>
+          <button id="modeSurface">轮廓模型（等密度面·近似）</button>
         </div>
-        <div class="small" style="margin-top:6px">????????????????????????</div>
+        <div class="small" style="margin-top:6px">电子云：看疏密。轮廓：看形状（近似等密度壳层）。</div>
       </div>
 
       <div id="panelAtomic" class="scenePanel active">
         <div class="section">
-          <p class="st">??????</p>
+          <p class="st">一键演示预设</p>
           <div class="btnrow preset">
-            <button class="big active" id="preS">s ???</button>
-            <button class="big" id="preP">p ??</button>
-            <button class="big" id="preD">d ??</button>
-            <button class="big" id="preAll">?? 11 ?</button>
-            <button class="big" id="preOne">????</button>
+            <button class="big active" id="preS">s 层对比</button>
+            <button class="big" id="preP">p 轨道</button>
+            <button class="big" id="preD">d 轨道</button>
+            <button class="big" id="preAll">全部 11 个</button>
+            <button class="big" id="preOne">单个选择</button>
           </div>
-          <div class="status" id="presetStatus">???1s / 2s / 3s ????????</div>
+          <div class="status" id="presetStatus">当前：1s / 2s / 3s 层层对比（组合）</div>
         </div>
 
         <div class="section">
-          <p class="st">?? / ????????</p>
+          <p class="st">组合 / 分立（连续调节）</p>
           <div class="sliderBox">
             <input type="range" id="splitSlider" min="0" max="100" value="0">
-            <div class="sliderLabels"><span><b>??</b>??????</span><span><b>??</b>??????</span></div>
+            <div class="sliderLabels"><span><b>组合</b>（真实同心）</span><span><b>分立</b>（拆开展示）</span></div>
           </div>
-          <div class="small" id="splitNote">??????????????</div>
+          <div class="small" id="splitNote">当前：组合（真实同心叠加）。</div>
         </div>
 
         <div class="section">
-          <p class="st">???????????</p>
-          <div class="groupTitle">s ??</div>
+          <p class="st">轨道选择（可多选叠加）</p>
+          <div class="groupTitle">s 轨道</div>
           <div class="orbitals" id="gS"></div>
-          <div class="groupTitle">p ??</div>
+          <div class="groupTitle">p 轨道</div>
           <div class="orbitals" id="gP"></div>
-          <div class="groupTitle">d ??</div>
+          <div class="groupTitle">d 轨道</div>
           <div class="orbitals" id="gD"></div>
           <div class="btnrow" style="margin-top:8px">
-            <button id="selAll">??</button>
-            <button id="selNone">???</button>
+            <button id="selAll">全选</button>
+            <button id="selNone">全不选</button>
           </div>
         </div>
       </div>
 
       <div id="panelBond" class="scenePanel">
         <div class="section">
-          <p class="st">? / ? ????</p>
+          <p class="st">σ / π 成键示例</p>
           <div class="btnrow preset">
-            <button class="big active" id="bondSS">??s-s</button>
-            <button class="big" id="bondSP">??s-p<sub>x</sub></button>
-            <button class="big" id="bondPP">??p<sub>x</sub>-p<sub>x</sub></button>
-            <button class="big" id="bondPi">??p-p ??</button>
+            <button class="big active" id="bondSS">σ：s-s</button>
+            <button class="big" id="bondSP">σ：s-p<sub>x</sub></button>
+            <button class="big" id="bondPP">σ：p<sub>x</sub>-p<sub>x</sub></button>
+            <button class="big" id="bondPi">π：p-p 侧向</button>
           </div>
-          <div class="status" id="bondStatus">???? ??s-s ??????</div>
+          <div class="status" id="bondStatus">当前：σ 键（s-s 头对头重叠）</div>
         </div>
         <div class="section">
-          <p class="st">????????</p>
+          <p class="st">成键过程（动态）</p>
           <div class="sliderBox">
             <input type="range" id="bondDist" min="20" max="100" value="85">
-            <div class="sliderLabels"><span><b>??</b>??????</span><span><b>??</b>???????</span></div>
+            <div class="sliderLabels"><span><b>靠近</b>（重叠增强）</span><span><b>远离</b>（几乎不重叠）</span></div>
           </div>
           <div class="btnrow" style="margin-top:8px">
-            <button id="bondPlay" class="active">????</button>
-            <button id="bondReset">????</button>
+            <button id="bondPlay" class="active">暂停动画</button>
+            <button id="bondReset">重置距离</button>
           </div>
-          <div class="kv"><span>??</span><b>x ?????</b></div>
-          <div class="kv"><span>??</span><b id="bondNote">????? ? ? ?</b></div>
-          <div class="small" style="margin-top:8px">????????????????????<b>?????????????</b>???????</div>
+          <div class="kv"><span>键轴</span><b>x 轴（红色）</b></div>
+          <div class="kv"><span>说明</span><b id="bondNote">头对头重叠 → σ 键</b></div>
+          <div class="small" style="margin-top:8px">动画展示两个原子轨道由远到近的重叠过程：<b>重叠区越多，成键作用越明显</b>（教学示意）。</div>
         </div>
       </div>
 
       <div id="panelHybrid" class="scenePanel">
         <div class="section">
-          <p class="st">????</p>
+          <p class="st">杂化类型</p>
           <div class="btnrow preset">
             <button class="big active" id="hySp">sp</button>
-            <button class="big" id="hySp2">sp?</button>
-            <button class="big" id="hySp3">sp?</button>
+            <button class="big" id="hySp2">sp²</button>
+            <button class="big" id="hySp3">sp³</button>
           </div>
-          <div class="status" id="hyStatus">???sp ???????180??</div>
+          <div class="status" id="hyStatus">当前：sp 杂化（直线形，180°）</div>
         </div>
         <div class="section">
-          <p class="st">????</p>
+          <p class="st">显示方式</p>
           <div class="seg">
-            <button id="hyAll" class="active">??????</button>
-            <button id="hyOne">??????</button>
+            <button id="hyAll" class="active">全部杂化轨道</button>
+            <button id="hyOne">单个杂化轨道</button>
           </div>
           <div class="btnrow" style="margin-top:8px" id="hySingleBtns">
-            <button class="big active" id="hyPick0">?? 1</button>
-            <button class="big" id="hyPick1">?? 2</button>
-            <button class="big" id="hyPick2">?? 3</button>
-            <button class="big" id="hyPick3">?? 4</button>
+            <button class="big active" id="hyPick0">轨道 1</button>
+            <button class="big" id="hyPick1">轨道 2</button>
+            <button class="big" id="hyPick2">轨道 3</button>
+            <button class="big" id="hyPick3">轨道 4</button>
           </div>
-          <div class="small" style="margin-top:8px" id="hyNote">sp?2 ??????????????? 180??</div>
+          <div class="small" style="margin-top:8px" id="hyNote">sp：2 个杂化轨道沿同一直线反向，夹角 180°。</div>
         </div>
         <div class="section">
-          <p class="st">???????</p>
-          <div class="small" id="hyGeom">??? ? 2 ??? sp ???? ? 180?</div>
+          <p class="st">角度与空间构型</p>
+          <div class="small" id="hyGeom">直线形 · 2 个等价 sp 杂化轨道 · 180°</div>
         </div>
       </div>
 
       <div class="section">
-        <p class="st">??????</p>
+        <p class="st">坐标轴与投影</p>
         <div class="toggleRow">
-          <button id="toggleAxis" class="active">?????</button>
-          <button id="resetView">????</button>
-          <button id="fullBtn">????</button>
+          <button id="toggleAxis" class="active">显示坐标轴</button>
+          <button id="resetView">重置视角</button>
+          <button id="fullBtn">全屏投影</button>
         </div>
-        <div class="small" style="margin-top:6px">x ? / y ? / z ??? p<sub>x</sub>/p<sub>y</sub>/p<sub>z</sub> ?????</div>
+        <div class="small" style="margin-top:6px">x 红 / y 金 / z 绿；与 p<sub>x</sub>/p<sub>y</sub>/p<sub>z</sub> 朝向对应。</div>
       </div>
 
       <div class="section">
-        <p class="st">????</p>
+        <p class="st">课堂说明</p>
         <div class="small" id="sceneExplain">
-          ? ??????????????????<b>??????????</b>??????????<br>
-          ? 1s?2s?3s ??????????? p ?????????? d ????????<br>
-          ? ????????????????????????????
+          · 电子云中的点表示电子可能出现的位置，<b>越密表示概率密度越大</b>，不是电子运动轨迹。<br>
+          · 1s、2s、3s 由内到外逐层包含；三个 p 同中心互相垂直；五个 d 同中心穿插叠加。<br>
+          · “分立”只是把它们拆开便于观察，真实空间中它们是同心的。
         </div>
       </div>
     </div>
@@ -250,16 +250,16 @@
     '1s':'1s','2s':'2s','3s':'3s',
     '2px':'2p<sub>x</sub>','2py':'2p<sub>y</sub>','2pz':'2p<sub>z</sub>',
     '3dxy':'3d<sub>xy</sub>','3dyz':'3d<sub>yz</sub>','3dxz':'3d<sub>xz</sub>',
-    '3dx2y2':'3d<sub>x??y?</sub>','3dz2':'3d<sub>z?</sub>'
+    '3dx2y2':'3d<sub>x²−y²</sub>','3dz2':'3d<sub>z²</sub>'
   };
 
   // ---------- Bond presets ----------
   // axis is x; side-by-side pi uses py orbitals separated along x but oriented along y
   var BOND_PRESETS = {
-    ss: {label:'??s-s', note:'????? ? ? ?', type:'sigma', a:'1s', b:'1s', colorA:[0.45,0.85,1.0], colorB:[1.0,0.72,0.45], desc:'???? ??s-s ??????'},
-    sp: {label:'??s-px', note:'????? ? ? ?', type:'sigma', a:'1s', b:'2px', colorA:[0.45,0.85,1.0], colorB:[1.0,0.62,0.45], desc:'???? ??s ? p? ?????????'},
-    pp: {label:'??px-px', note:'????? ? ? ?', type:'sigma', a:'2px', b:'2px', colorA:[0.45,0.85,1.0], colorB:[1.0,0.62,0.45], desc:'???? ??p?-p? ?????????'},
-    pi: {label:'??p-p ??', note:'????? ? ? ?', type:'pi',    a:'2py', b:'2py', colorA:[0.55,0.95,0.72], colorB:[1.0,0.70,0.95], desc:'???? ??p?-p? ???????????????'}
+    ss: {label:'σ：s-s', note:'头对头重叠 → σ 键', type:'sigma', a:'1s', b:'1s', colorA:[0.45,0.85,1.0], colorB:[1.0,0.72,0.45], desc:'当前：σ 键（s-s 头对头重叠）'},
+    sp: {label:'σ：s-px', note:'头对头重叠 → σ 键', type:'sigma', a:'1s', b:'2px', colorA:[0.45,0.85,1.0], colorB:[1.0,0.62,0.45], desc:'当前：σ 键（s 与 pₓ 沿键轴头对头重叠）'},
+    pp: {label:'σ：px-px', note:'头对头重叠 → σ 键', type:'sigma', a:'2px', b:'2px', colorA:[0.45,0.85,1.0], colorB:[1.0,0.62,0.45], desc:'当前：σ 键（pₓ-pₓ 沿键轴头对头重叠）'},
+    pi: {label:'π：p-p 侧向', note:'肩并肩重叠 → π 键', type:'pi',    a:'2py', b:'2py', colorA:[0.55,0.95,0.72], colorB:[1.0,0.70,0.95], desc:'当前：π 键（pᵧ-pᵧ 肩并肩重叠，电子云在键轴两侧）'}
   };
 
   // ---------- Hybrid orbitals (n=2 sp/sp2/sp3) ----------
@@ -269,30 +269,30 @@
   // sp: linear (180 deg), along +x and -x
   var HYBRIDS = {
     sp: {
-      name:'sp', angle:'180?', geom:'??? ? 2 ??? sp ???? ? 180?',
-      note:'sp?2 ??????????????? 180??? BeCl??C?H? ?? C??',
+      name:'sp', angle:'180°', geom:'直线形 · 2 个等价 sp 杂化轨道 · 180°',
+      note:'sp：2 个杂化轨道沿同一直线反向，夹角 180°（如 BeCl₂、C₂H₂ 中的 C）。',
       items:[
         makeHybrid('sp_1','sp-1',{s:1/Math.sqrt(2),px: 1/Math.sqrt(2),py:0,pz:0}, [1,0,0],  [1.0,0.62,0.45]),
         makeHybrid('sp_2','sp-2',{s:1/Math.sqrt(2),px:-1/Math.sqrt(2),py:0,pz:0}, [-1,0,0], [0.45,0.85,1.0])
       ]
     },
     sp2: {
-      name:'sp?', angle:'120?', geom:'????? ? 3 ??? sp? ???? ? 120?',
-      note:'sp??3 ?????????????? 120??? BF???? C??',
+      name:'sp²', angle:'120°', geom:'平面三角形 · 3 个等价 sp² 杂化轨道 · 120°',
+      note:'sp²：3 个杂化轨道在同一平面内，互成 120°（如 BF₃、乙烯中的 C）。',
       items:[
-        makeHybrid('sp2_1','sp?-1',{s:1/Math.sqrt(3),px: Math.sqrt(2/3),py:0,pz:0}, [1,0,0], [1.0,0.62,0.45]),
-        makeHybrid('sp2_2','sp?-2',{s:1/Math.sqrt(3),px:-1/Math.sqrt(6),py: 1/Math.sqrt(2),pz:0}, [-0.5,Math.sqrt(3)/2,0], [0.45,0.85,1.0]),
-        makeHybrid('sp2_3','sp?-3',{s:1/Math.sqrt(3),px:-1/Math.sqrt(6),py:-1/Math.sqrt(2),pz:0}, [-0.5,-Math.sqrt(3)/2,0], [0.70,0.95,0.60])
+        makeHybrid('sp2_1','sp²-1',{s:1/Math.sqrt(3),px: Math.sqrt(2/3),py:0,pz:0}, [1,0,0], [1.0,0.62,0.45]),
+        makeHybrid('sp2_2','sp²-2',{s:1/Math.sqrt(3),px:-1/Math.sqrt(6),py: 1/Math.sqrt(2),pz:0}, [-0.5,Math.sqrt(3)/2,0], [0.45,0.85,1.0]),
+        makeHybrid('sp2_3','sp²-3',{s:1/Math.sqrt(3),px:-1/Math.sqrt(6),py:-1/Math.sqrt(2),pz:0}, [-0.5,-Math.sqrt(3)/2,0], [0.70,0.95,0.60])
       ]
     },
     sp3: {
-      name:'sp?', angle:'109.5?', geom:'???? ? 4 ??? sp? ???? ? 109.5?',
-      note:'sp??4 ??????????????????? 109.5??? CH??NH??H?O??',
+      name:'sp³', angle:'109.5°', geom:'正四面体 · 4 个等价 sp³ 杂化轨道 · 109.5°',
+      note:'sp³：4 个杂化轨道指向正四面体四个顶点，夹角约 109.5°（如 CH₄、NH₃、H₂O）。',
       items:[
-        makeHybrid('sp3_1','sp?-1',{s:0.5,px: 0.5,py: 0.5,pz: 0.5}, [ 1, 1, 1], [1.0,0.62,0.45]),
-        makeHybrid('sp3_2','sp?-2',{s:0.5,px: 0.5,py:-0.5,pz:-0.5}, [ 1,-1,-1], [0.45,0.85,1.0]),
-        makeHybrid('sp3_3','sp?-3',{s:0.5,px:-0.5,py: 0.5,pz:-0.5}, [-1, 1,-1], [0.70,0.95,0.60]),
-        makeHybrid('sp3_4','sp?-4',{s:0.5,px:-0.5,py:-0.5,pz: 0.5}, [-1,-1, 1], [0.95,0.78,0.95])
+        makeHybrid('sp3_1','sp³-1',{s:0.5,px: 0.5,py: 0.5,pz: 0.5}, [ 1, 1, 1], [1.0,0.62,0.45]),
+        makeHybrid('sp3_2','sp³-2',{s:0.5,px: 0.5,py:-0.5,pz:-0.5}, [ 1,-1,-1], [0.45,0.85,1.0]),
+        makeHybrid('sp3_3','sp³-3',{s:0.5,px:-0.5,py: 0.5,pz:-0.5}, [-1, 1,-1], [0.70,0.95,0.60]),
+        makeHybrid('sp3_4','sp³-4',{s:0.5,px:-0.5,py:-0.5,pz: 0.5}, [-1,-1, 1], [0.95,0.78,0.95])
       ]
     }
   };
@@ -406,14 +406,14 @@
     document.getElementById('panelAtomic').classList.toggle('active', scene==='atomic');
     document.getElementById('panelBond').classList.toggle('active', scene==='bond');
     document.getElementById('panelHybrid').classList.toggle('active', scene==='hybrid');
-    sceneBadge.textContent = '???' + (scene==='atomic'?'????':(scene==='bond'?'? / ? ??':'sp ??'));
+    sceneBadge.textContent = '场景：' + (scene==='atomic'?'原子轨道':(scene==='bond'?'σ / π 成键':'sp 杂化'));
     if(scene==='atomic'){
-      sceneExplain.innerHTML = '? ??????????????????<b>??????????</b>??????????<br>? 1s?2s?3s ??????????? p ?????????? d ????????<br>? ????????????????????????????';
+      sceneExplain.innerHTML = '· 电子云中的点表示电子可能出现的位置，<b>越密表示概率密度越大</b>，不是电子运动轨迹。<br>· 1s、2s、3s 由内到外逐层包含；三个 p 同中心互相垂直；五个 d 同中心穿插叠加。<br>· “分立”只是把它们拆开便于观察，真实空间中它们是同心的。';
     } else if(scene==='bond'){
-      sceneExplain.innerHTML = '? <b>? ?</b>????????<b>?????</b>?????????????????????<br>? <b>? ?</b>??? p ??<b>?????</b>????????????????????????<br>? ????/?????????? ? ?? ? ???????????????';
+      sceneExplain.innerHTML = '· <b>σ 键</b>：原子轨道沿键轴<b>头对头重叠</b>，电子云集中在两核连线方向，呈圆柱形对称。<br>· <b>π 键</b>：两个 p 轨道<b>肩并肩重叠</b>，电子云分布在键轴两侧，上下两瓣，键轴处为节面。<br>· 下方滑杆/播放可动态展示“远离 → 靠近 → 重叠成键”的过程（教学示意）。';
       if(state.bondPlaying && !_bondTicking) requestAnimationFrame(tickBond);
     } else {
-      sceneExplain.innerHTML = '? ??????????????? s?p ??<b>????</b>???????<br>? <b>sp</b>?2 ????? 180??<b>sp?</b>?3 ??????? 120??<b>sp?</b>?4 ?????? 109.5??<br>? ??????/?????????????????????';
+      sceneExplain.innerHTML = '· 杂化轨道是同一原子中能量相近的 s、p 轨道<b>线性组合</b>得到的新轨道。<br>· <b>sp</b>：2 个，直线形 180°；<b>sp²</b>：3 个，平面三角形 120°；<b>sp³</b>：4 个，正四面体 109.5°。<br>· 可切换“单个/全部”观察每个杂化轨道方向及整体空间构型。';
     }
     syncModeNote();
     updateBadges();
@@ -426,11 +426,11 @@
 
   // ---------- UI: mode ----------
   function syncModeNote(){
-    modeBadge.textContent = state.mode==='cloud' ? '?????????' : '???????????????';
+    modeBadge.textContent = state.mode==='cloud' ? '电子云模型（点云）' : '轮廓模型（等密度面·近似壳层）';
     if(state.mode==='cloud'){
-      noteText.innerHTML = '<strong>???</strong>?? = ?????<strong>???? |?|?</strong>??????????';
+      noteText.innerHTML = '<strong>提示：</strong>疏密 = 电子出现的<strong>概率密度 |ψ|²</strong>，不是电子运动轨迹。';
     } else {
-      noteText.innerHTML = '<strong>???</strong>??? = ???????????????????????????????';
+      noteText.innerHTML = '<strong>提示：</strong>轮廓面 = 近似等密度壳层（概率密度相近的点组成的面），用于看清轨道形状。';
     }
   }
   function setMode(m){
@@ -475,22 +475,22 @@
     var note = '';
     if(name==='s'){
       allOff['1s']=allOff['2s']=allOff['3s']=true;
-      note='???1s / 2s / 3s ??????????';
+      note='当前：1s / 2s / 3s 层层对比（由内到外，组合同心）';
     } else if(name==='p'){
       allOff['2px']=allOff['2py']=allOff['2pz']=true;
-      note='???2p_x / 2p_y / 2p_z?????????';
+      note='当前：2p_x / 2p_y / 2p_z（同中心互相垂直）';
     } else if(name==='d'){
       allOff['3dxy']=allOff['3dyz']=allOff['3dxz']=allOff['3dx2y2']=allOff['3dz2']=true;
-      note='???5 ? d ???????????';
+      note='当前：5 个 d 轨道（同中心穿插叠加）';
     } else if(name==='all'){
       ORBITALS.forEach(function(o){ allOff[o.id]=true; });
-      note='????? 11 ???????';
+      note='当前：全部 11 个轨道叠加显示';
     } else if(name==='one'){
       var first=null;
       ORBITALS.forEach(function(o){ if(state.selected[o.id] && !first) first=o.id; });
       ORBITALS.forEach(function(o){ allOff[o.id]=false; });
       allOff[first||'2pz']=true;
-      note='?????????????????';
+      note='当前：单个轨道（可在下方勾选切换）';
     }
     state.selected = allOff;
     syncChecks();
@@ -514,17 +514,17 @@
   document.getElementById('preOne').onclick=function(){ setPreset('one'); };
   document.getElementById('selAll').onclick=function(){
     ORBITALS.forEach(function(o){ state.selected[o.id]=true; });
-    syncChecks(); syncPresetButtons('all'); presetStatus.textContent='????? 11 ???????'; buildAllPoints(); updateBadges(); scheduleRender();
+    syncChecks(); syncPresetButtons('all'); presetStatus.textContent='当前：全部 11 个轨道叠加显示'; buildAllPoints(); updateBadges(); scheduleRender();
   };
   document.getElementById('selNone').onclick=function(){
     ORBITALS.forEach(function(o){ state.selected[o.id]=false; });
-    syncChecks(); syncPresetButtons(null); presetStatus.textContent='????????'; updateBadges(); scheduleRender();
+    syncChecks(); syncPresetButtons(null); presetStatus.textContent='当前：未选择轨道'; updateBadges(); scheduleRender();
   };
   splitSlider.addEventListener('input', function(){
     state.split = +splitSlider.value/100;
-    splitNote.textContent = state.split < 0.02 ? '??????????????'
-      : (state.split > 0.98 ? '?????????????????????????'
-      : '?????????'+Math.round(state.split*100)+'% ???????????????');
+    splitNote.textContent = state.split < 0.02 ? '当前：组合（真实同心叠加）。'
+      : (state.split > 0.98 ? '当前：分立（拆开展示，便于观察；非真实空间位置）。'
+      : '当前：连续调节中（'+Math.round(state.split*100)+'% 分立）。分立仅为教学拆开展示。');
     scheduleRender();
   });
 
@@ -538,7 +538,7 @@
     bondStatus.textContent = p.desc;
     bondNote.textContent = p.note;
     // for pi show side overlap hint
-    if(key==='pi') bondNote.textContent = '????? ? ? ?????????';
+    if(key==='pi') bondNote.textContent = '肩并肩重叠 → π 键（键轴处为节面）';
     updateBadges();
     buildAllPoints();
     scheduleRender();
@@ -553,7 +553,7 @@
   });
   bondPlay.onclick=function(){
     state.bondPlaying = !state.bondPlaying;
-    bondPlay.textContent = state.bondPlaying ? '????' : '????';
+    bondPlay.textContent = state.bondPlaying ? '暂停动画' : '播放动画';
     bondPlay.classList.toggle('active', state.bondPlaying);
     if(state.bondPlaying && !_bondTicking) requestAnimationFrame(tickBond);
   };
@@ -601,15 +601,15 @@
   }
   function refreshHybridUI(){
     var h = HYBRIDS[state.hybridType];
-    hyStatus.textContent = '???'+h.name+' ???' + (state.hybridType==='sp'?'????180?':state.hybridType==='sp2'?'??????120?':'?????109.5?') + '?';
+    hyStatus.textContent = '当前：'+h.name+' 杂化（' + (state.hybridType==='sp'?'直线形，180°':state.hybridType==='sp2'?'平面三角形，120°':'正四面体，109.5°') + '）';
     hyNote.textContent = h.note;
-    hyGeom.textContent = h.geom + (state.hybridShow==='one' ? '???????????' : '???????????');
+    hyGeom.textContent = h.geom + (state.hybridShow==='one' ? '（当前显示：单个轨道）' : '（当前显示：全部轨道）');
     var btns = document.getElementById('hySingleBtns');
     var picks = [document.getElementById('hyPick0'),document.getElementById('hyPick1'),document.getElementById('hyPick2'),document.getElementById('hyPick3')];
     for(var i=0;i<4;i++){
       if(i < h.items.length){
         picks[i].style.display = '';
-        picks[i].textContent = '?? ' + (i+1);
+        picks[i].textContent = '轨道 ' + (i+1);
         picks[i].classList.toggle('active', state.hybridPick===i);
         picks[i].onclick = (function(idx){ return function(){ setHybridPick(idx); }; })(i);
       } else {
@@ -804,7 +804,7 @@
     var instances = getRenderInstances();
     if(instances.length===0){
       ctx.fillStyle='#c9d6ff'; ctx.font=(16*DPR)+'px Microsoft YaHei'; ctx.textAlign='center';
-      ctx.fillText(state.scene==='atomic' ? '???????? 1 ???' : '???????', W/2, H/2);
+            ctx.fillText(state.scene==='atomic' ? '请在右侧勾选至少 1 个轨道' : '暂无可显示内容', W/2, H/2);
       return;
     }
 
@@ -911,7 +911,7 @@
     ctx.restore();
     // label
     var mid = {x:(left[0]+right[0])/2, y:(left[1]+right[1])/2};
-    var text = (pB.type==='sigma') ? '? ????????' : '? ????????';
+        var text = (pB.type==='sigma') ? 'σ 键（头对头重叠）' : 'π 键（肩并肩重叠）';
     ctx.font = 'bold '+(14*DPR)+'px Microsoft YaHei';
     ctx.textAlign='center'; ctx.textBaseline='bottom';
     ctx.fillStyle='rgba(0,0,0,0.45)';
@@ -921,7 +921,7 @@
     ctx.fillText(text, mid.x, mid.y-5*DPR);
 
     // overlap hint
-    var hint = (state.bondDist < 0.45) ? '???????????' : (state.bondDist < 0.7 ? '????' : '?????????');
+        var hint = (state.bondDist < 0.45) ? '重叠明显：成键作用增强' : (state.bondDist < 0.7 ? '开始重叠' : '距离较远：重叠很弱');
     ctx.font = (12*DPR)+'px Microsoft YaHei';
     ctx.fillStyle='#cfe3ff';
     ctx.textBaseline='top';
@@ -973,7 +973,7 @@
       if(state.scene==='atomic' && state.selected[pmap[a.label]]){
         ctx.font = (12*DPR)+'px Microsoft YaHei, sans-serif';
         ctx.fillStyle=a.color;
-        var sub = (a.label==='X')?'p?':(a.label==='Y'?'p?':'p_z');
+        var sub = (a.label==='X')?'pₓ':(a.label==='Y'?'pᵧ':'p_z');
         ctx.fillText(sub, lx, ly+16*DPR);
         ctx.save();
         ctx.strokeStyle=a.color; ctx.globalAlpha=0.25; ctx.lineWidth=6*DPR;
@@ -985,7 +985,7 @@
 
   function drawHybridAngleHint(){
     var h = HYBRIDS[state.hybridType];
-    var txt = h.name + '  ?? ' + h.angle;
+    var txt = h.name + '  夹角 ' + h.angle;
     ctx.font = 'bold '+(14*DPR)+'px Microsoft YaHei';
     ctx.textAlign='left'; ctx.textBaseline='top';
     ctx.fillStyle='rgba(0,0,0,0.35)';
@@ -996,7 +996,7 @@
 
     // draw angle arc for sp/sp2 in plane, simple indicator
     if(state.hybridType==='sp2' && state.hybridShow==='all'){
-      drawAngleArc([0,0,0],[1,0,0],[-0.5,Math.sqrt(3)/2,0], 2.6, '120?');
+      drawAngleArc([0,0,0],[1,0,0],[-0.5,Math.sqrt(3)/2,0], 2.6, '120°');
     } else if(state.hybridType==='sp' && state.hybridShow==='all'){
       // show 180 line
       var a = projectRot(-4,0,0), b = projectRot(4,0,0);
@@ -1004,7 +1004,7 @@
       ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); ctx.restore();
     } else if(state.hybridType==='sp3' && state.hybridShow==='all'){
       // show one angle between dir1 and dir2
-      drawAngleArc([0,0,0],[1,1,1],[1,-1,-1], 2.4, '109.5?');
+      drawAngleArc([0,0,0],[1,1,1],[1,-1,-1], 2.4, '109.5°');
     }
   }
   function drawAngleArc(origin, v1, v2, radius, label){
@@ -1109,7 +1109,7 @@
 
   // ---------- controls (axis/fullscreen/reset) ----------
   var axisBtn = document.getElementById('toggleAxis');
-  axisBtn.onclick=function(){ state.showAxes=!state.showAxes; axisBtn.classList.toggle('active',state.showAxes); axisBtn.textContent=state.showAxes?'?????':'?????'; scheduleRender(); };
+  axisBtn.onclick=function(){ state.showAxes=!state.showAxes; axisBtn.classList.toggle('active',state.showAxes); axisBtn.textContent=state.showAxes?'显示坐标轴':'隐藏坐标轴'; scheduleRender(); };
   document.getElementById('resetView').onclick=function(){ state.rotX=-0.55; state.rotY=0.75; state.zoom=1.0; scheduleRender(); };
   var fullBtn = document.getElementById('fullBtn');
   fullBtn.onclick=function(){
@@ -1122,7 +1122,7 @@
   };
   function onFullChange(){
     var fs = document.fullscreenElement || document.webkitFullscreenElement;
-    fullBtn.textContent = fs ? '????' : '????';
+        fullBtn.textContent = fs ? '退出全屏' : '全屏投影';
     resize();
   }
   document.addEventListener('fullscreenchange', onFullChange);
@@ -1130,8 +1130,8 @@
 
   function updateBadges(){
     var n=0; ORBITALS.forEach(function(o){ if(state.selected[o.id]) n++; });
-    selBadge.textContent = '???'+n+' ?';
-    sceneBadge.textContent = '???' + (state.scene==='atomic'?'????':(state.scene==='bond'?'? / ? ??':'sp ??'));
+    selBadge.textContent = '已选：'+n+' 个';
+    sceneBadge.textContent = '场景：' + (state.scene==='atomic'?'原子轨道':(state.scene==='bond'?'σ / π 成键':'sp 杂化'));
   }
 
   // ---------- render scheduling ----------
@@ -1153,7 +1153,7 @@
     setScene('atomic'); // default
     // start bond animation when in bond scene
     if(state.bondPlaying && !_bondTicking) requestAnimationFrame(tickBond);
-    if(!ctx){ showMsg('???????? Canvas 2D??????????? Chrome/Edge/Firefox ???'); }
+        if(!ctx){ showMsg('当前浏览器不支持 Canvas 2D，无法显示。请使用新版 Chrome/Edge/Firefox 打开。'); }
   }
 
   var resizeTimer=null;
