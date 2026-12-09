@@ -171,7 +171,7 @@
           </div>
           <div class="kv"><span>键轴</span><b>x 轴（红色）</b></div>
           <div class="kv"><span>说明</span><b id="bondNote">头对头重叠 → σ 键</b></div>
-          <div class="small" style="margin-top:8px">动画展示两个原子轨道由远到近的重叠过程：<b>重叠区越多，成键作用越明显</b>（教学示意）。</div>
+          <div class="small" style="margin-top:8px">动画展示两个原子轨道由远到近形成成键分子轨道的过程：<b>成键时核间电子云密度增大</b>（LCAO 示意）。</div>
         </div>
       </div>
 
@@ -255,11 +255,12 @@
 
   // ---------- Bond presets ----------
   // axis is x; side-by-side pi uses py orbitals separated along x but oriented along y
+  // phase: sign applied to orbital B so that overlap is constructive (bonding MO)
   var BOND_PRESETS = {
-    ss: {label:'σ：s-s', note:'头对头重叠 → σ 键', type:'sigma', a:'1s', b:'1s', colorA:[0.45,0.85,1.0], colorB:[1.0,0.72,0.45], desc:'当前：σ 键（s-s 头对头重叠）'},
-    sp: {label:'σ：s-px', note:'头对头重叠 → σ 键', type:'sigma', a:'1s', b:'2px', colorA:[0.45,0.85,1.0], colorB:[1.0,0.62,0.45], desc:'当前：σ 键（s 与 pₓ 沿键轴头对头重叠）'},
-    pp: {label:'σ：px-px', note:'头对头重叠 → σ 键', type:'sigma', a:'2px', b:'2px', colorA:[0.45,0.85,1.0], colorB:[1.0,0.62,0.45], desc:'当前：σ 键（pₓ-pₓ 沿键轴头对头重叠）'},
-    pi: {label:'π：p-p 侧向', note:'肩并肩重叠 → π 键', type:'pi',    a:'2py', b:'2py', colorA:[0.55,0.95,0.72], colorB:[1.0,0.70,0.95], desc:'当前：π 键（pᵧ-pᵧ 肩并肩重叠，电子云在键轴两侧）'}
+    ss: {key:'ss', label:'σ：s-s',       note:'头对头重叠 → σ 键（核间电子云密度增大）', type:'sigma', a:'1s',  b:'1s',  phase: 1,  color:[0.55,0.88,1.0],  bound:7.0,  cloudN:5200, surfN:3200, desc:'当前：σ 键（s-s 头对头重叠，成键时核间电子云密度增大）'},
+    sp: {key:'sp', label:'σ：s-px',      note:'头对头重叠 → σ 键（核间电子云密度增大）', type:'sigma', a:'1s',  b:'2px', phase:-1,  color:[0.72,0.82,1.0],  bound:10.5, cloudN:5600, surfN:3400, desc:'当前：σ 键（s 与 pₓ 沿键轴头对头重叠，成键时核间电子云密度增大）'},
+    pp: {key:'pp', label:'σ：px-px',     note:'头对头重叠 → σ 键（核间电子云密度增大）', type:'sigma', a:'2px', b:'2px', phase:-1,  color:[1.0,0.72,0.55],  bound:12.0, cloudN:6000, surfN:3600, desc:'当前：σ 键（pₓ-pₓ 沿键轴头对头重叠，成键时核间电子云密度增大）'},
+    pi: {key:'pi', label:'π：p-p 侧向',  note:'肩并肩重叠 → π 键（键轴上下密度增大，键轴处为节面）', type:'pi', a:'2py', b:'2py', phase: 1, color:[0.70,0.95,0.72], bound:12.0, cloudN:6000, surfN:3600, desc:'当前：π 键（pᵧ-pᵧ 肩并肩重叠，成键时键轴上下电子云密度增大）'}
   };
 
   // ---------- Hybrid orbitals (n=2 sp/sp2/sp3) ----------
@@ -341,6 +342,17 @@
   }
   function densForObj(obj,x,y,z){ var v=psiForObj(obj,x,y,z); return v*v; }
 
+  // Bonding molecular orbital (LCAO, qualitative): psi = (psiA + phase*psiB)/sqrt(2)
+  // phase is chosen so the internuclear overlap is constructive (bonding).
+  function psiBond(presetKey, x, y, z, sep){
+    var p = BOND_PRESETS[presetKey];
+    var ax = -sep/2, bx = sep/2;
+    var psiA = psiOrbital(p.a, x-ax, y, z);
+    var psiB = psiOrbital(p.b, x-bx, y, z) * p.phase;
+    return (psiA + psiB) * 0.70710678;
+  }
+  function densBond(presetKey, x,y,z,sep){ var v=psiBond(presetKey,x,y,z,sep); return v*v; }
+
 
 
   // ---------- state ----------
@@ -410,7 +422,7 @@
     if(scene==='atomic'){
       sceneExplain.innerHTML = '· 电子云中的点表示电子可能出现的位置，<b>越密表示概率密度越大</b>，不是电子运动轨迹。<br>· 1s、2s、3s 由内到外逐层包含；三个 p 同中心互相垂直；五个 d 同中心穿插叠加。<br>· “分立”只是把它们拆开便于观察，真实空间中它们是同心的。';
     } else if(scene==='bond'){
-      sceneExplain.innerHTML = '· <b>σ 键</b>：原子轨道沿键轴<b>头对头重叠</b>，电子云集中在两核连线方向，呈圆柱形对称。<br>· <b>π 键</b>：两个 p 轨道<b>肩并肩重叠</b>，电子云分布在键轴两侧，上下两瓣，键轴处为节面。<br>· 下方滑杆/播放可动态展示“远离 → 靠近 → 重叠成键”的过程（教学示意）。';
+      sceneExplain.innerHTML = '· <b>σ 键</b>：原子轨道沿键轴<b>头对头重叠</b>，成键后电子云集中在两核之间，呈圆柱形对称。<br>· <b>π 键</b>：两个 p 轨道<b>肩并肩重叠</b>，成键后电子云密度集中在键轴上方和下方两瓣，键轴处为节面。<br>· 下方滑杆/播放可动态展示“远离 → 靠近 → 成键”的过程（LCAO 成键轨道示意，核间密度增大）。';
       if(state.bondPlaying && !_bondTicking) requestAnimationFrame(tickBond);
     } else {
       sceneExplain.innerHTML = '· 杂化轨道是同一原子中能量相近的 s、p 轨道<b>线性组合</b>得到的新轨道。<br>· <b>sp</b>：2 个，直线形 180°；<b>sp²</b>：3 个，平面三角形 120°；<b>sp³</b>：4 个，正四面体 109.5°。<br>· 可切换“单个/全部”观察每个杂化轨道方向及整体空间构型。';
@@ -538,7 +550,8 @@
     bondStatus.textContent = p.desc;
     bondNote.textContent = p.note;
     // for pi show side overlap hint
-    if(key==='pi') bondNote.textContent = '肩并肩重叠 → π 键（键轴处为节面）';
+    if(key==='pi') bondNote.textContent = '肩并肩重叠 → π 键（键轴上下密度增大，键轴处为节面）';
+    else bondNote.textContent = '头对头重叠 → σ 键（核间电子云密度增大）';
     updateBadges();
     buildAllPoints();
     scheduleRender();
@@ -689,6 +702,85 @@
     }
     return pts;
   }
+  function bondSepBucket(sep){ return Math.round(sep*2)/2; } // 0.5 step cache
+  function sampleBondCloud(obj, n){
+    var pts = [];
+    var maxD = 0;
+    var sep = obj.sep;
+    var bnd = obj.bound;
+    var xLim = sep/2 + bnd;
+    for(var i=0;i<1400;i++){
+      var x=(Math.random()*2-1)*xLim;
+      var y=(Math.random()*2-1)*bnd;
+      var z=(Math.random()*2-1)*bnd;
+      var d=densBond(obj.preset,x,y,z,sep);
+      if(d>maxD) maxD=d;
+    }
+    if(maxD<=0) maxD=1;
+    var tries=0, limit=n*90;
+    while(pts.length<n && tries<limit){
+      tries++;
+      var x=(Math.random()*2-1)*xLim;
+      var y=(Math.random()*2-1)*bnd;
+      var z=(Math.random()*2-1)*bnd;
+      var d=densBond(obj.preset,x,y,z,sep);
+      var p = d/maxD;
+      var accept = Math.pow(p, 0.55);
+      if(Math.random() < accept){
+        var a = 0.12 + 0.75*Math.min(1, Math.pow(p,0.5));
+        pts.push({x:x,y:y,z:z,a:a});
+      }
+    }
+    var guard=0;
+    while(pts.length<n && guard<limit){
+      guard++;
+      var x=(Math.random()*2-1)*xLim, y=(Math.random()*2-1)*bnd, z=(Math.random()*2-1)*bnd;
+      var d=densBond(obj.preset,x,y,z,sep), p=d/maxD;
+      if(Math.random() < Math.pow(p,0.55)) pts.push({x:x,y:y,z:z,a:0.25});
+    }
+    return pts;
+  }
+  function sampleBondSurface(obj, n){
+    var pts=[];
+    var maxD=0;
+    var sep=obj.sep, bnd=obj.bound, xLim=sep/2+bnd;
+    for(var i=0;i<1400;i++){
+      var x=(Math.random()*2-1)*xLim,y=(Math.random()*2-1)*bnd,z=(Math.random()*2-1)*bnd;
+      var d=densBond(obj.preset,x,y,z,sep); if(d>maxD) maxD=d;
+    }
+    if(maxD<=0) maxD=1;
+    var target = maxD * 0.10;
+    var band = target * 0.35;
+    var tries=0, limit=n*160;
+    while(pts.length<n && tries<limit){
+      tries++;
+      var x=(Math.random()*2-1)*xLim;
+      var y=(Math.random()*2-1)*bnd;
+      var z=(Math.random()*2-1)*bnd;
+      var d=densBond(obj.preset,x,y,z,sep);
+      if(Math.abs(d-target) <= band){ pts.push({x:x,y:y,z:z,a:0.85}); }
+    }
+    var band2 = target*0.8;
+    while(pts.length<n && tries<limit*2){
+      tries++;
+      var x=(Math.random()*2-1)*xLim,y=(Math.random()*2-1)*bnd,z=(Math.random()*2-1)*bnd;
+      var d=densBond(obj.preset,x,y,z,sep);
+      if(Math.abs(d-target) <= band2){ pts.push({x:x,y:y,z:z,a:0.75}); }
+    }
+    return pts;
+  }
+  function buildBondPoints(obj, mode){
+    var key = 'bond|'+obj.preset+'|'+bondSepBucket(obj.sep)+'|'+mode+'|'+qualityTier();
+    if(pointCache[key]) return pointCache[key];
+    var n = (mode==='cloud') ? (obj.cloudN||5200) : (obj.surfN||3200);
+    if(qualityTier()==='m') n = Math.floor(n*0.6);
+    // during animation use fewer points for responsiveness
+    if(state.bondPlaying && state.scene==='bond') n = Math.floor(n*0.7);
+    var pts = (mode==='cloud') ? sampleBondCloud(obj,n) : sampleBondSurface(obj,n);
+    pointCache[key]=pts;
+    return pts;
+  }
+
   function buildPointsForObj(obj, mode){
     var key = obj.id+'|'+mode+'|'+qualityTier();
     if(pointCache[key]) return pointCache[key];
@@ -703,9 +795,10 @@
       ORBITALS.forEach(function(o){ if(state.selected[o.id]) buildPointsForObj(o,state.mode); });
     } else if(state.scene==='bond'){
       var p = BOND_PRESETS[state.bondPreset];
-      var oa = ORB_MAP[p.a], ob = ORB_MAP[p.b];
-      buildPointsForObj(oa,state.mode);
-      if(ob.id!==oa.id) buildPointsForObj(ob,state.mode);
+      var t = clamp(state.bondDist,0.2,1.0);
+      var sep = lerp(3.0, 12.0, t);
+      var bondObj = {id:'bond_'+p.key, kind:'bond', preset:p.key, sep:sep, bound:p.bound, cloudN:p.cloudN, surfN:p.surfN, type:(p.type==='sigma'?'sigma':'pi')};
+      buildBondPoints(bondObj, state.mode);
     } else if(state.scene==='hybrid'){
       var h = HYBRIDS[state.hybridType];
       h.items.forEach(function(it){ buildPointsForObj(it,state.mode); });
@@ -728,11 +821,11 @@
       });
     } else if(state.scene==='bond'){
       var p = BOND_PRESETS[state.bondPreset];
-      var oa = ORB_MAP[p.a], ob = ORB_MAP[p.b];
       var t = clamp(state.bondDist,0.2,1.0);
       var sep = lerp(3.0, 12.0, t);
-      list.push({obj:oa, pts:buildPointsForObj(oa,state.mode), ox:-sep/2, oy:0, oz:0, color:p.colorA, alphaMul:1});
-      list.push({obj:ob, pts:buildPointsForObj(ob,state.mode), ox: sep/2, oy:0, oz:0, color:p.colorB, alphaMul:1});
+      var bondObj = {id:'bond_'+p.key, kind:'bond', preset:p.key, sep:sep, bound:p.bound, cloudN:p.cloudN, surfN:p.surfN, type:(p.type==='sigma'?'sigma':'pi')};
+      var pts = buildBondPoints(bondObj, state.mode);
+      list.push({obj:bondObj, pts:pts, ox:0, oy:0, oz:0, color:p.color, alphaMul:1});
     } else if(state.scene==='hybrid'){
       var h = HYBRIDS[state.hybridType];
       var items = (state.hybridShow==='all') ? h.items : [h.items[state.hybridPick] || h.items[0]];
@@ -782,7 +875,8 @@
   function project(x,y,z){
     var cam = 28 / state.zoom;
     var fov = 420 * DPR * state.zoom;
-    var zz = z + cam;
+    // 约定：旋转后的 z 越大表示越靠近观察者
+    var zz = cam - z;
     if(zz < 1) zz = 1;
     var s = fov / zz;
     return [W/2 + x*s, H/2 - y*s, zz, s];
@@ -837,6 +931,7 @@
         if(size < 0.8) size=0.8;
         if(size > 3.2*DPR) size=3.2*DPR;
         var alpha = p.a * (state.dragging?0.28:0.38);
+        // z ????????????/??????????
         var depthFade = 0.55 + 0.45 * (1 / (1 + Math.exp(-(p.z)*0.06)));
         alpha *= depthFade;
         if(alpha>0.85) alpha=0.85;
@@ -852,6 +947,7 @@
         var size = (state.dragging?1.8:2.2) * DPR * (pr[3]/(260*DPR)) * 18;
         if(size < 1.0) size=1.0;
         if(size > 3.6*DPR) size=3.6*DPR;
+        // z ????????????/??????????
         var shade = 0.55 + 0.45 * (1 / (1 + Math.exp(-(p.z)*0.08)));
         var rr=Math.round(p.cr*255*shade), gg=Math.round(p.cg*255*shade), bb=Math.round(p.cb*255*shade);
         var alpha = 0.82 * p.a;
@@ -921,7 +1017,7 @@
     ctx.fillText(text, mid.x, mid.y-5*DPR);
 
     // overlap hint
-        var hint = (state.bondDist < 0.45) ? '重叠明显：成键作用增强' : (state.bondDist < 0.7 ? '开始重叠' : '距离较远：重叠很弱');
+    var hint = (state.bondDist < 0.45) ? '成键：核间电子云密度明显增大' : (state.bondDist < 0.7 ? '开始重叠：核间密度逐渐增大' : '距离较远：近似两个独立原子轨道');
     ctx.font = (12*DPR)+'px Microsoft YaHei';
     ctx.fillStyle='#cfe3ff';
     ctx.textBaseline='top';
