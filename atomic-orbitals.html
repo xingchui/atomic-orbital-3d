@@ -52,10 +52,17 @@
   .small{font-size:12px;color:var(--muted);line-height:1.6}
   .status{font-size:12px;color:#b7c8f5;margin-top:6px;min-height:18px}
   #overlayMsg{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);color:#fff;font-size:16px;padding:20px;text-align:center;z-index:5}
+  .sceneTabs{display:flex;gap:6px;flex-wrap:wrap}
+  .sceneTabs button{flex:1;min-width:90px;font-weight:700}
+  .scenePanel{display:none}
+  .scenePanel.active{display:block}
+  .kv{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);margin-top:6px}
+  .kv b{color:#eaf0ff}
+  .pill{display:inline-block;padding:2px 8px;border-radius:999px;background:#1a2446;border:1px solid #33457a;font-size:12px;color:#d7e6ff}
   @media (max-width: 900px){
     .main{flex-direction:column}
-    #panel{width:auto;max-width:none;border-left:none;border-top:1px solid var(--line);max-height:44vh}
-    #viewWrap{min-height:46vh}
+    #panel{width:auto;max-width:none;border-left:none;border-top:1px solid var(--line);max-height:46vh}
+    #viewWrap{min-height:44vh}
     header h1{font-size:17px}
   }
 </style>
@@ -70,7 +77,7 @@
     <div id="viewWrap">
       <canvas id="c"></canvas>
       <div id="hud">
-        <div><span class="badge" id="modeBadge">电子云模型（点云）</span><span class="badge" id="selBadge">已选：3 个</span></div>
+        <div><span class="badge" id="modeBadge">电子云模型（点云）</span><span class="badge" id="selBadge">已选：3 个</span><span class="badge" id="sceneBadge">场景：原子轨道</span></div>
         <div class="note" id="noteText"><strong>提示：</strong>疏密 = 电子出现的<strong>概率密度 |ψ|²</strong>，不是电子运动轨迹。</div>
       </div>
       <div id="legend">
@@ -86,65 +93,134 @@
     </div>
     <div id="panel">
       <div class="section">
-        <p class="st">一键演示预设</p>
-        <div class="btnrow preset">
-          <button class="big active" id="preS">s 层对比</button>
-          <button class="big" id="preP">p 轨道</button>
-          <button class="big" id="preD">d 轨道</button>
-          <button class="big" id="preAll">全部 11 个</button>
-          <button class="big" id="preOne">单个选择</button>
+        <p class="st">????</p>
+        <div class="sceneTabs">
+          <button id="tabAtomic" class="active">????</button>
+          <button id="tabBond">? / ? ??</button>
+          <button id="tabHybrid">sp ??</button>
         </div>
-        <div class="status" id="presetStatus">当前：1s / 2s / 3s 层层对比（组合）</div>
+        <div class="small" style="margin-top:6px">????????????? / ???? / ?????</div>
       </div>
 
       <div class="section">
-        <p class="st">显示模式（一键切换）</p>
+        <p class="st">??????????</p>
         <div class="seg">
-          <button id="modeCloud" class="active">电子云模型（点云）</button>
-          <button id="modeSurface">轮廓模型（等密度面·近似）</button>
+          <button id="modeCloud" class="active">?????????</button>
+          <button id="modeSurface">?????????????</button>
         </div>
-        <div class="small" style="margin-top:6px">电子云：看疏密。轮廓：看形状（近似等密度壳层）。</div>
+        <div class="small" style="margin-top:6px">????????????????????????</div>
+      </div>
+
+      <div id="panelAtomic" class="scenePanel active">
+        <div class="section">
+          <p class="st">??????</p>
+          <div class="btnrow preset">
+            <button class="big active" id="preS">s ???</button>
+            <button class="big" id="preP">p ??</button>
+            <button class="big" id="preD">d ??</button>
+            <button class="big" id="preAll">?? 11 ?</button>
+            <button class="big" id="preOne">????</button>
+          </div>
+          <div class="status" id="presetStatus">???1s / 2s / 3s ????????</div>
+        </div>
+
+        <div class="section">
+          <p class="st">?? / ????????</p>
+          <div class="sliderBox">
+            <input type="range" id="splitSlider" min="0" max="100" value="0">
+            <div class="sliderLabels"><span><b>??</b>??????</span><span><b>??</b>??????</span></div>
+          </div>
+          <div class="small" id="splitNote">??????????????</div>
+        </div>
+
+        <div class="section">
+          <p class="st">???????????</p>
+          <div class="groupTitle">s ??</div>
+          <div class="orbitals" id="gS"></div>
+          <div class="groupTitle">p ??</div>
+          <div class="orbitals" id="gP"></div>
+          <div class="groupTitle">d ??</div>
+          <div class="orbitals" id="gD"></div>
+          <div class="btnrow" style="margin-top:8px">
+            <button id="selAll">??</button>
+            <button id="selNone">???</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="panelBond" class="scenePanel">
+        <div class="section">
+          <p class="st">? / ? ????</p>
+          <div class="btnrow preset">
+            <button class="big active" id="bondSS">??s-s</button>
+            <button class="big" id="bondSP">??s-p<sub>x</sub></button>
+            <button class="big" id="bondPP">??p<sub>x</sub>-p<sub>x</sub></button>
+            <button class="big" id="bondPi">??p-p ??</button>
+          </div>
+          <div class="status" id="bondStatus">???? ??s-s ??????</div>
+        </div>
+        <div class="section">
+          <p class="st">????????</p>
+          <div class="sliderBox">
+            <input type="range" id="bondDist" min="20" max="100" value="85">
+            <div class="sliderLabels"><span><b>??</b>??????</span><span><b>??</b>???????</span></div>
+          </div>
+          <div class="btnrow" style="margin-top:8px">
+            <button id="bondPlay" class="active">????</button>
+            <button id="bondReset">????</button>
+          </div>
+          <div class="kv"><span>??</span><b>x ?????</b></div>
+          <div class="kv"><span>??</span><b id="bondNote">????? ? ? ?</b></div>
+          <div class="small" style="margin-top:8px">????????????????????<b>?????????????</b>???????</div>
+        </div>
+      </div>
+
+      <div id="panelHybrid" class="scenePanel">
+        <div class="section">
+          <p class="st">????</p>
+          <div class="btnrow preset">
+            <button class="big active" id="hySp">sp</button>
+            <button class="big" id="hySp2">sp?</button>
+            <button class="big" id="hySp3">sp?</button>
+          </div>
+          <div class="status" id="hyStatus">???sp ???????180??</div>
+        </div>
+        <div class="section">
+          <p class="st">????</p>
+          <div class="seg">
+            <button id="hyAll" class="active">??????</button>
+            <button id="hyOne">??????</button>
+          </div>
+          <div class="btnrow" style="margin-top:8px" id="hySingleBtns">
+            <button class="big active" id="hyPick0">?? 1</button>
+            <button class="big" id="hyPick1">?? 2</button>
+            <button class="big" id="hyPick2">?? 3</button>
+            <button class="big" id="hyPick3">?? 4</button>
+          </div>
+          <div class="small" style="margin-top:8px" id="hyNote">sp?2 ??????????????? 180??</div>
+        </div>
+        <div class="section">
+          <p class="st">???????</p>
+          <div class="small" id="hyGeom">??? ? 2 ??? sp ???? ? 180?</div>
+        </div>
       </div>
 
       <div class="section">
-        <p class="st">组合 / 分立（连续调节）</p>
-        <div class="sliderBox">
-          <input type="range" id="splitSlider" min="0" max="100" value="0">
-          <div class="sliderLabels"><span><b>组合</b>（真实同心）</span><span><b>分立</b>（拆开展示）</span></div>
-        </div>
-        <div class="small" id="splitNote">当前：组合（真实同心叠加）。</div>
-      </div>
-
-      <div class="section">
-        <p class="st">坐标轴与投影</p>
+        <p class="st">??????</p>
         <div class="toggleRow">
-          <button id="toggleAxis" class="active">显示坐标轴</button>
-          <button id="resetView">重置视角</button>
-          <button id="fullBtn">全屏投影</button>
+          <button id="toggleAxis" class="active">?????</button>
+          <button id="resetView">????</button>
+          <button id="fullBtn">????</button>
         </div>
-        <div class="small" style="margin-top:6px">x 红 / y 金 / z 绿；与 p<sub>x</sub>/p<sub>y</sub>/p<sub>z</sub> 朝向对应。</div>
+        <div class="small" style="margin-top:6px">x ? / y ? / z ??? p<sub>x</sub>/p<sub>y</sub>/p<sub>z</sub> ?????</div>
       </div>
 
       <div class="section">
-        <p class="st">轨道选择（可多选叠加）</p>
-        <div class="groupTitle">s 轨道</div>
-        <div class="orbitals" id="gS"></div>
-        <div class="groupTitle">p 轨道</div>
-        <div class="orbitals" id="gP"></div>
-        <div class="groupTitle">d 轨道</div>
-        <div class="orbitals" id="gD"></div>
-        <div class="btnrow" style="margin-top:8px">
-          <button id="selAll">全选</button>
-          <button id="selNone">全不选</button>
-        </div>
-      </div>
-
-      <div class="section">
-        <p class="st">课堂说明</p>
-        <div class="small">
-          · 电子云中的点表示电子可能出现的位置，<b>越密表示概率密度越大</b>，不是电子运动轨迹。<br>
-          · 1s、2s、3s 由内到外逐层包含；三个 p 同中心互相垂直；五个 d 同中心穿插叠加。<br>
-          · “分立”只是把它们拆开便于观察，真实空间中它们是同心的。
+        <p class="st">????</p>
+        <div class="small" id="sceneExplain">
+          ? ??????????????????<b>??????????</b>??????????<br>
+          ? 1s?2s?3s ??????????? p ?????????? d ????????<br>
+          ? ????????????????????????????
         </div>
       </div>
     </div>
@@ -154,7 +230,7 @@
 (function(){
   'use strict';
 
-  // ---------- Orbital definitions ----------
+  // ---------- Atomic orbital definitions ----------
   var ORBITALS = [
     {id:'1s',    n:1,l:0,type:'s',group:'s', color:[0.44,0.83,1.0],  bound:6.5,  cloudN:4500, surfN:2600},
     {id:'2s',    n:2,l:0,type:'s',group:'s', color:[0.30,0.72,1.0],  bound:14.0, cloudN:5500, surfN:3200},
@@ -168,63 +244,128 @@
     {id:'3dx2y2',n:3,l:2,type:'d',group:'d', color:[0.62,0.76,1.0],  bound:20.0, cloudN:6000, surfN:3600},
     {id:'3dz2',  n:3,l:2,type:'d',group:'d', color:[0.82,0.56,1.0],  bound:20.0, cloudN:6000, surfN:3600}
   ];
+  var ORB_MAP = {};
+  ORBITALS.forEach(function(o){ ORB_MAP[o.id]=o; });
   var NAME_HTML = {
     '1s':'1s','2s':'2s','3s':'3s',
     '2px':'2p<sub>x</sub>','2py':'2p<sub>y</sub>','2pz':'2p<sub>z</sub>',
     '3dxy':'3d<sub>xy</sub>','3dyz':'3d<sub>yz</sub>','3dxz':'3d<sub>xz</sub>',
-    '3dx2y2':'3d<sub>x²−y²</sub>','3dz2':'3d<sub>z²</sub>'
-  };
-  var NAME_PLAIN = {
-    '1s':'1s','2s':'2s','3s':'3s','2px':'2px','2py':'2py','2pz':'2pz',
-    '3dxy':'3dxy','3dyz':'3dyz','3dxz':'3dxz','3dx2y2':'3dx2-y2','3dz2':'3dz2'
+    '3dx2y2':'3d<sub>x??y?</sub>','3dz2':'3d<sub>z?</sub>'
   };
 
-  // ---------- Real orbital wavefunctions (shape-correct, scaled) ----------
-  function psi(o, x, y, z){
+  // ---------- Bond presets ----------
+  // axis is x; side-by-side pi uses py orbitals separated along x but oriented along y
+  var BOND_PRESETS = {
+    ss: {label:'??s-s', note:'????? ? ? ?', type:'sigma', a:'1s', b:'1s', colorA:[0.45,0.85,1.0], colorB:[1.0,0.72,0.45], desc:'???? ??s-s ??????'},
+    sp: {label:'??s-px', note:'????? ? ? ?', type:'sigma', a:'1s', b:'2px', colorA:[0.45,0.85,1.0], colorB:[1.0,0.62,0.45], desc:'???? ??s ? p? ?????????'},
+    pp: {label:'??px-px', note:'????? ? ? ?', type:'sigma', a:'2px', b:'2px', colorA:[0.45,0.85,1.0], colorB:[1.0,0.62,0.45], desc:'???? ??p?-p? ?????????'},
+    pi: {label:'??p-p ??', note:'????? ? ? ?', type:'pi',    a:'2py', b:'2py', colorA:[0.55,0.95,0.72], colorB:[1.0,0.70,0.95], desc:'???? ??p?-p? ???????????????'}
+  };
+
+  // ---------- Hybrid orbitals (n=2 sp/sp2/sp3) ----------
+  function makeHybrid(id, label, coeff, dir, color){
+    return {id:id, label:label, coeff:coeff, dir:dir, color:color, bound:12.5, cloudN:5200, surfN:3200, kind:'hybrid', type:'h', group:'h'};
+  }
+  // sp: linear (180 deg), along +x and -x
+  var HYBRIDS = {
+    sp: {
+      name:'sp', angle:'180?', geom:'??? ? 2 ??? sp ???? ? 180?',
+      note:'sp?2 ??????????????? 180??? BeCl??C?H? ?? C??',
+      items:[
+        makeHybrid('sp_1','sp-1',{s:1/Math.sqrt(2),px: 1/Math.sqrt(2),py:0,pz:0}, [1,0,0],  [1.0,0.62,0.45]),
+        makeHybrid('sp_2','sp-2',{s:1/Math.sqrt(2),px:-1/Math.sqrt(2),py:0,pz:0}, [-1,0,0], [0.45,0.85,1.0])
+      ]
+    },
+    sp2: {
+      name:'sp?', angle:'120?', geom:'????? ? 3 ??? sp? ???? ? 120?',
+      note:'sp??3 ?????????????? 120??? BF???? C??',
+      items:[
+        makeHybrid('sp2_1','sp?-1',{s:1/Math.sqrt(3),px: Math.sqrt(2/3),py:0,pz:0}, [1,0,0], [1.0,0.62,0.45]),
+        makeHybrid('sp2_2','sp?-2',{s:1/Math.sqrt(3),px:-1/Math.sqrt(6),py: 1/Math.sqrt(2),pz:0}, [-0.5,Math.sqrt(3)/2,0], [0.45,0.85,1.0]),
+        makeHybrid('sp2_3','sp?-3',{s:1/Math.sqrt(3),px:-1/Math.sqrt(6),py:-1/Math.sqrt(2),pz:0}, [-0.5,-Math.sqrt(3)/2,0], [0.70,0.95,0.60])
+      ]
+    },
+    sp3: {
+      name:'sp?', angle:'109.5?', geom:'???? ? 4 ??? sp? ???? ? 109.5?',
+      note:'sp??4 ??????????????????? 109.5??? CH??NH??H?O??',
+      items:[
+        makeHybrid('sp3_1','sp?-1',{s:0.5,px: 0.5,py: 0.5,pz: 0.5}, [ 1, 1, 1], [1.0,0.62,0.45]),
+        makeHybrid('sp3_2','sp?-2',{s:0.5,px: 0.5,py:-0.5,pz:-0.5}, [ 1,-1,-1], [0.45,0.85,1.0]),
+        makeHybrid('sp3_3','sp?-3',{s:0.5,px:-0.5,py: 0.5,pz:-0.5}, [-1, 1,-1], [0.70,0.95,0.60]),
+        makeHybrid('sp3_4','sp?-4',{s:0.5,px:-0.5,py:-0.5,pz: 0.5}, [-1,-1, 1], [0.95,0.78,0.95])
+      ]
+    }
+  };
+
+  // ---------- Wavefunctions ----------
+  function psiOrbital(id, x, y, z){
     var r = Math.sqrt(x*x + y*y + z*z) + 1e-9;
-    var R = 0, Y = 0.28209479; // s angular
-    if(o.id==='1s'){
+    var R = 0, Y = 0.28209479;
+    if(id==='1s'){
       R = 2.0 * Math.exp(-r);
-    } else if(o.id==='2s'){
-      R = 0.35355339 * (2 - r) * Math.exp(-r/2); // 1/(2sqrt2)
-    } else if(o.id==='3s'){
-      // (2/(81*sqrt(3))) * (27 - 18*sigma + 2*sigma^2) * exp(-sigma/3), sigma=2r
-      var s = 2*r;
-      R = 0.0142556 * (27 - 18*s + 2*s*s) * Math.exp(-s/3);
-    } else if(o.l===1){
-      R = 0.20412415 * r * Math.exp(-r/2); // 1/(2sqrt(6))
-      var k = 0.48860251; // sqrt(3/4pi)
-      if(o.id==='2px') Y = k * (x/r);
-      else if(o.id==='2py') Y = k * (y/r);
-      else Y = k * (z/r); // 2pz
-    } else if(o.l===2){
+    } else if(id==='2s'){
+      R = 0.35355339 * (2 - r) * Math.exp(-r/2);
+    } else if(id==='3s'){
+      var s3 = 2*r;
+      R = 0.0142556 * (27 - 18*s3 + 2*s3*s3) * Math.exp(-s3/3);
+    } else if(id==='2px' || id==='2py' || id==='2pz'){
+      R = 0.20412415 * r * Math.exp(-r/2);
+      var k = 0.48860251;
+      if(id==='2px') Y = k * (x/r);
+      else if(id==='2py') Y = k * (y/r);
+      else Y = k * (z/r);
+    } else if(id==='3dxy' || id==='3dyz' || id==='3dxz' || id==='3dx2y2' || id==='3dz2'){
       var sigma = 2*r/3;
-      R = 0.009016 * (sigma*sigma) * Math.exp(-sigma/2); // shape-correct prefactor
+      R = 0.009016 * (sigma*sigma) * Math.exp(-sigma/2);
       var r2 = r*r;
-      if(o.id==='3dz2')      Y = 0.31539157 * (3*z*z - r2) / r2;
-      else if(o.id==='3dx2y2') Y = 0.54627422 * (x*x - y*y) / r2;
-      else if(o.id==='3dxy') Y = 1.09254843 * (x*y) / r2;
-      else if(o.id==='3dxz') Y = 1.09254843 * (x*z) / r2;
-      else if(o.id==='3dyz') Y = 1.09254843 * (y*z) / r2;
+      if(id==='3dz2')      Y = 0.31539157 * (3*z*z - r2) / r2;
+      else if(id==='3dx2y2') Y = 0.54627422 * (x*x - y*y) / r2;
+      else if(id==='3dxy') Y = 1.09254843 * (x*y) / r2;
+      else if(id==='3dxz') Y = 1.09254843 * (x*z) / r2;
+      else if(id==='3dyz') Y = 1.09254843 * (y*z) / r2;
     }
     return R * Y;
   }
-  function dens(o,x,y,z){ var v=psi(o,x,y,z); return v*v; }
+  function psi2s(x,y,z){ return psiOrbital('2s',x,y,z); }
+  function psi2px(x,y,z){ return psiOrbital('2px',x,y,z); }
+  function psi2py(x,y,z){ return psiOrbital('2py',x,y,z); }
+  function psi2pz(x,y,z){ return psiOrbital('2pz',x,y,z); }
+
+  function psiForObj(obj, x,y,z){
+    if(obj && obj.kind === 'hybrid'){
+      var c = obj.coeff;
+      return c.s*psi2s(x,y,z) + c.px*psi2px(x,y,z) + c.py*psi2py(x,y,z) + c.pz*psi2pz(x,y,z);
+    }
+    var id = (typeof obj === 'string') ? obj : obj.id;
+    return psiOrbital(id, x,y,z);
+  }
+  function densForObj(obj,x,y,z){ var v=psiForObj(obj,x,y,z); return v*v; }
+
+
 
   // ---------- state ----------
   var state = {
-    mode: 'cloud', // 'cloud' | 'surface'
-    split: 0,      // 0..1
+    scene: 'atomic', // atomic | bond | hybrid
+    mode: 'cloud',   // cloud | surface
+    split: 0,
     showAxes: true,
     rotX: -0.55,
     rotY: 0.75,
     zoom: 1.0,
     selected: { '1s':true,'2s':true,'3s':true,'2px':false,'2py':false,'2pz':false,'3dxy':false,'3dyz':false,'3dxz':false,'3dx2y2':false,'3dz2':false },
+    // bond
+    bondPreset: 'ss',
+    bondDist: 0.85, // 0(close)..1(far) slider mapped
+    bondPlaying: true,
+    bondDir: -1, // -1 towards close, +1 towards far
+    // hybrid
+    hybridType: 'sp',
+    hybridShow: 'all', // all | one
+    hybridPick: 0,
+    // interaction
     dragging: false,
     lastX:0,lastY:0,
-    pinching:false, pinchDist:0,
-    needsRebuild:false,
-    quality: 1.0
+    pinching:false, pinchDist:0
   };
 
   // ---------- DOM ----------
@@ -234,15 +375,76 @@
   var overlay = document.getElementById('overlayMsg');
   var modeBadge = document.getElementById('modeBadge');
   var selBadge = document.getElementById('selBadge');
+  var sceneBadge = document.getElementById('sceneBadge');
   var noteText = document.getElementById('noteText');
   var presetStatus = document.getElementById('presetStatus');
   var splitSlider = document.getElementById('splitSlider');
   var splitNote = document.getElementById('splitNote');
+  var sceneExplain = document.getElementById('sceneExplain');
+  var bondStatus = document.getElementById('bondStatus');
+  var bondNote = document.getElementById('bondNote');
+  var bondDist = document.getElementById('bondDist');
+  var bondPlay = document.getElementById('bondPlay');
+  var hyStatus = document.getElementById('hyStatus');
+  var hyNote = document.getElementById('hyNote');
+  var hyGeom = document.getElementById('hyGeom');
 
   function showMsg(msg){ overlay.style.display='flex'; overlay.textContent=msg; }
   function hideMsg(){ overlay.style.display='none'; }
 
-  // ---------- build orbital checkboxes ----------
+  // ---------- helpers ----------
+  function qualityTier(){ return window.innerWidth < 900 ? 'm' : 'd'; }
+  function lerp(a,b,t){ return a + (b-a)*t; }
+  function clamp(v,a,b){ return Math.max(a, Math.min(b,v)); }
+
+  // ---------- UI: scene tabs ----------
+  function setScene(scene){
+    state.scene = scene;
+    document.getElementById('tabAtomic').classList.toggle('active', scene==='atomic');
+    document.getElementById('tabBond').classList.toggle('active', scene==='bond');
+    document.getElementById('tabHybrid').classList.toggle('active', scene==='hybrid');
+    document.getElementById('panelAtomic').classList.toggle('active', scene==='atomic');
+    document.getElementById('panelBond').classList.toggle('active', scene==='bond');
+    document.getElementById('panelHybrid').classList.toggle('active', scene==='hybrid');
+    sceneBadge.textContent = '???' + (scene==='atomic'?'????':(scene==='bond'?'? / ? ??':'sp ??'));
+    if(scene==='atomic'){
+      sceneExplain.innerHTML = '? ??????????????????<b>??????????</b>??????????<br>? 1s?2s?3s ??????????? p ?????????? d ????????<br>? ????????????????????????????';
+    } else if(scene==='bond'){
+      sceneExplain.innerHTML = '? <b>? ?</b>????????<b>?????</b>?????????????????????<br>? <b>? ?</b>??? p ??<b>?????</b>????????????????????????<br>? ????/?????????? ? ?? ? ???????????????';
+      if(state.bondPlaying && !_bondTicking) requestAnimationFrame(tickBond);
+    } else {
+      sceneExplain.innerHTML = '? ??????????????? s?p ??<b>????</b>???????<br>? <b>sp</b>?2 ????? 180??<b>sp?</b>?3 ??????? 120??<b>sp?</b>?4 ?????? 109.5??<br>? ??????/?????????????????????';
+    }
+    syncModeNote();
+    updateBadges();
+    buildAllPoints();
+    scheduleRender();
+  }
+  document.getElementById('tabAtomic').onclick=function(){ setScene('atomic'); };
+  document.getElementById('tabBond').onclick=function(){ setScene('bond'); };
+  document.getElementById('tabHybrid').onclick=function(){ setScene('hybrid'); };
+
+  // ---------- UI: mode ----------
+  function syncModeNote(){
+    modeBadge.textContent = state.mode==='cloud' ? '?????????' : '???????????????';
+    if(state.mode==='cloud'){
+      noteText.innerHTML = '<strong>???</strong>?? = ?????<strong>???? |?|?</strong>??????????';
+    } else {
+      noteText.innerHTML = '<strong>???</strong>??? = ???????????????????????????????';
+    }
+  }
+  function setMode(m){
+    state.mode = m;
+    document.getElementById('modeCloud').classList.toggle('active', m==='cloud');
+    document.getElementById('modeSurface').classList.toggle('active', m==='surface');
+    syncModeNote();
+    buildAllPoints();
+    scheduleRender();
+  }
+  document.getElementById('modeCloud').onclick=function(){ setMode('cloud'); };
+  document.getElementById('modeSurface').onclick=function(){ setMode('surface'); };
+
+  // ---------- UI: atomic controls ----------
   function makeChecks(){
     var groups = {s:document.getElementById('gS'), p:document.getElementById('gP'), d:document.getElementById('gD')};
     ORBITALS.forEach(function(o){
@@ -251,7 +453,7 @@
       cb.type='checkbox'; cb.checked=!!state.selected[o.id]; cb.dataset.id=o.id;
       cb.addEventListener('change', function(){
         state.selected[o.id]=cb.checked;
-        if(cb.checked) buildPointsFor(o, state.mode); // lazy build
+        if(cb.checked) buildPointsForObj(o, state.mode);
         syncPresetButtons(null);
         updateBadges();
         scheduleRender();
@@ -267,31 +469,28 @@
     var cbs = document.querySelectorAll('.orbitals input[type=checkbox]');
     for(var i=0;i<cbs.length;i++){ cbs[i].checked = !!state.selected[cbs[i].dataset.id]; }
   }
-
-  // ---------- presets ----------
   function setPreset(name){
     var allOff = {};
     ORBITALS.forEach(function(o){ allOff[o.id]=false; });
     var note = '';
     if(name==='s'){
       allOff['1s']=allOff['2s']=allOff['3s']=true;
-      note='当前：1s / 2s / 3s 层层对比（由内到外）';
+      note='???1s / 2s / 3s ??????????';
     } else if(name==='p'){
       allOff['2px']=allOff['2py']=allOff['2pz']=true;
-      note='当前：2p_x / 2p_y / 2p_z（同中心互相垂直）';
+      note='???2p_x / 2p_y / 2p_z?????????';
     } else if(name==='d'){
       allOff['3dxy']=allOff['3dyz']=allOff['3dxz']=allOff['3dx2y2']=allOff['3dz2']=true;
-      note='当前：5 个 d 轨道（同中心穿插叠加）';
+      note='???5 ? d ???????????';
     } else if(name==='all'){
       ORBITALS.forEach(function(o){ allOff[o.id]=true; });
-      note='当前：全部 11 个轨道叠加显示';
+      note='????? 11 ???????';
     } else if(name==='one'){
-      // keep current but ensure at least one; if many selected, keep first
-      var first=null; var count=0;
-      ORBITALS.forEach(function(o){ if(state.selected[o.id]){ count++; if(!first) first=o.id; } });
+      var first=null;
+      ORBITALS.forEach(function(o){ if(state.selected[o.id] && !first) first=o.id; });
       ORBITALS.forEach(function(o){ allOff[o.id]=false; });
       allOff[first||'2pz']=true;
-      note='当前：单个轨道（可在下方勾选切换）';
+      note='?????????????????';
     }
     state.selected = allOff;
     syncChecks();
@@ -304,7 +503,8 @@
   function syncPresetButtons(name){
     var map = {s:'preS',p:'preP',d:'preD',all:'preAll',one:'preOne'};
     Object.keys(map).forEach(function(k){
-      document.getElementById(map[k]).classList.toggle('active', name===k);
+      var el=document.getElementById(map[k]); if(!el) return;
+      el.classList.toggle('active', name===k);
     });
   }
   document.getElementById('preS').onclick=function(){ setPreset('s'); };
@@ -312,76 +512,240 @@
   document.getElementById('preD').onclick=function(){ setPreset('d'); };
   document.getElementById('preAll').onclick=function(){ setPreset('all'); };
   document.getElementById('preOne').onclick=function(){ setPreset('one'); };
-
-    syncChecks(); syncPresetButtons('all'); presetStatus.textContent='????? 11 ???????'; updateBadges(); scheduleRender();
+  document.getElementById('selAll').onclick=function(){
     ORBITALS.forEach(function(o){ state.selected[o.id]=true; });
-    syncChecks(); syncPresetButtons('all'); presetStatus.textContent='当前：全部 11 个轨道叠加显示'; updateBadges(); scheduleRender();
+    syncChecks(); syncPresetButtons('all'); presetStatus.textContent='????? 11 ???????'; buildAllPoints(); updateBadges(); scheduleRender();
   };
-    syncChecks(); syncPresetButtons(null); presetStatus.textContent='????????'; updateBadges(); scheduleRender();
+  document.getElementById('selNone').onclick=function(){
     ORBITALS.forEach(function(o){ state.selected[o.id]=false; });
-    syncChecks(); syncPresetButtons(null); presetStatus.textContent='当前：未选择轨道'; updateBadges(); scheduleRender();
+    syncChecks(); syncPresetButtons(null); presetStatus.textContent='????????'; updateBadges(); scheduleRender();
   };
-
-  // ---------- mode ----------
-  function setMode(m){
-    state.mode = m;
-    modeBadge.textContent = m==='cloud' ? '?????????' : '???????????????';
-    document.getElementById('modeSurface').classList.toggle('active', m==='surface');
-      noteText.innerHTML = '<strong>???</strong>?? = ?????<strong>???? |?|?</strong>??????????';
-    if(m==='cloud'){
-      noteText.innerHTML = '<strong>???</strong>??? = ???????????????????????????????';
-    } else {
-      noteText.innerHTML = '<strong>提示：</strong>轮廓面 = 等密度面（概率密度相同的面），用于看清轨道形状。';
-    }
-    buildAllPoints();
-    scheduleRender();
-  }
-  document.getElementById('modeCloud').onclick=function(){ setMode('cloud'); };
-  document.getElementById('modeSurface').onclick=function(){ setMode('surface'); };
-
-  // ---------- split ----------
+  splitSlider.addEventListener('input', function(){
+    state.split = +splitSlider.value/100;
     splitNote.textContent = state.split < 0.02 ? '??????????????'
       : (state.split > 0.98 ? '?????????????????????????'
       : '?????????'+Math.round(state.split*100)+'% ???????????????');
-      : (state.split > 0.98 ? '当前：分立（拆开展示，便于观察；非真实空间位置）。'
-      : '当前：连续调节中（'+Math.round(state.split*100)+'% 分立）。分立仅为教学拆开展示。');
     scheduleRender();
   });
 
-  axisBtn.onclick=function(){ state.showAxes=!state.showAxes; axisBtn.classList.toggle('active',state.showAxes); axisBtn.textContent=state.showAxes?'?????':'?????'; scheduleRender(); };
-  var axisBtn = document.getElementById('toggleAxis');
-  axisBtn.onclick=function(){ state.showAxes=!state.showAxes; axisBtn.classList.toggle('active',state.showAxes); axisBtn.textContent=state.showAxes?'显示坐标轴':'隐藏坐标轴'; scheduleRender(); };
-  document.getElementById('resetView').onclick=function(){ state.rotX=-0.55; state.rotY=0.75; state.zoom=1.0; scheduleRender(); };
-  var fullBtn = document.getElementById('fullBtn');
-  fullBtn.onclick=function(){
-    var el = document.getElementById('viewWrap');
-    if(!document.fullscreenElement && !document.webkitFullscreenElement){
-      (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);
-    } else {
-      (document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document);
-    }
+  // ---------- UI: bond controls ----------
+  function setBondPreset(key){
+    state.bondPreset = key;
+    ['SS','SP','PP','Pi'].forEach(function(k){ document.getElementById('bond'+k).classList.remove('active'); });
+    var map={ss:'bondSS',sp:'bondSP',pp:'bondPP',pi:'bondPi'};
+    document.getElementById(map[key]).classList.add('active');
+    var p = BOND_PRESETS[key];
+    bondStatus.textContent = p.desc;
+    bondNote.textContent = p.note;
+    // for pi show side overlap hint
+    if(key==='pi') bondNote.textContent = '????? ? ? ?????????';
+    updateBadges();
+    buildAllPoints();
+    scheduleRender();
+  }
+  document.getElementById('bondSS').onclick=function(){ setBondPreset('ss'); };
+  document.getElementById('bondSP').onclick=function(){ setBondPreset('sp'); };
+  document.getElementById('bondPP').onclick=function(){ setBondPreset('pp'); };
+  document.getElementById('bondPi').onclick=function(){ setBondPreset('pi'); };
+  bondDist.addEventListener('input', function(){
+    state.bondDist = (+bondDist.value)/100;
+    scheduleRender();
+  });
+  bondPlay.onclick=function(){
+    state.bondPlaying = !state.bondPlaying;
+    bondPlay.textContent = state.bondPlaying ? '????' : '????';
+    bondPlay.classList.toggle('active', state.bondPlaying);
+    if(state.bondPlaying && !_bondTicking) requestAnimationFrame(tickBond);
   };
-  function onFullChange(){
-    var fs = document.fullscreenElement || document.webkitFullscreenElement;
-    fullBtn.textContent = fs ? '退出全屏' : '全屏投影';
-    resize();
-  }
-  document.addEventListener('fullscreenchange', onFullChange);
-  document.addEventListener('webkitfullscreenchange', onFullChange);
+  document.getElementById('bondReset').onclick=function(){
+    state.bondDist = 0.85; bondDist.value = 85; scheduleRender();
+  };
 
-  function updateBadges(){
-    var n=0; ORBITALS.forEach(function(o){ if(state.selected[o.id]) n++; });
-    selBadge.textContent = '已选：'+n+' 个';
+  var _bondTicking=false;
+  function tickBond(ts){
+    if(!state.bondPlaying || state.scene !== 'bond'){ _bondTicking=false; return; }
+    _bondTicking=true;
+    // animate distance between 0.28 (close) and 0.92 (far)
+    var v = state.bondDist;
+    v += state.bondDir * 0.0035;
+    if(v <= 0.28){ v=0.28; state.bondDir = 1; }
+    if(v >= 0.92){ v=0.92; state.bondDir = -1; }
+    state.bondDist = v;
+    bondDist.value = Math.round(v*100);
+    scheduleRender();
+    requestAnimationFrame(tickBond);
   }
 
-  // ---------- geometry: split offsets ----------
+  // ---------- UI: hybrid controls ----------
+  function setHybridType(type){
+    state.hybridType = type;
+    state.hybridPick = 0;
+    ['Sp','Sp2','Sp3'].forEach(function(k){ document.getElementById('hy'+k).classList.remove('active'); });
+    var map={sp:'hySp',sp2:'hySp2',sp3:'hySp3'};
+    document.getElementById(map[type]).classList.add('active');
+    refreshHybridUI();
+    buildAllPoints();
+    scheduleRender();
+  }
+  function setHybridShow(mode){
+    state.hybridShow = mode;
+    document.getElementById('hyAll').classList.toggle('active', mode==='all');
+    document.getElementById('hyOne').classList.toggle('active', mode==='one');
+    refreshHybridUI();
+    scheduleRender();
+  }
+  function setHybridPick(i){
+    state.hybridPick = i;
+    refreshHybridUI();
+    scheduleRender();
+  }
+  function refreshHybridUI(){
+    var h = HYBRIDS[state.hybridType];
+    hyStatus.textContent = '???'+h.name+' ???' + (state.hybridType==='sp'?'????180?':state.hybridType==='sp2'?'??????120?':'?????109.5?') + '?';
+    hyNote.textContent = h.note;
+    hyGeom.textContent = h.geom + (state.hybridShow==='one' ? '???????????' : '???????????');
+    var btns = document.getElementById('hySingleBtns');
+    var picks = [document.getElementById('hyPick0'),document.getElementById('hyPick1'),document.getElementById('hyPick2'),document.getElementById('hyPick3')];
+    for(var i=0;i<4;i++){
+      if(i < h.items.length){
+        picks[i].style.display = '';
+        picks[i].textContent = '?? ' + (i+1);
+        picks[i].classList.toggle('active', state.hybridPick===i);
+        picks[i].onclick = (function(idx){ return function(){ setHybridPick(idx); }; })(i);
+      } else {
+        picks[i].style.display = 'none';
+      }
+    }
+    btns.style.opacity = (state.hybridShow==='one') ? '1' : '0.45';
+  }
+  document.getElementById('hySp').onclick=function(){ setHybridType('sp'); };
+  document.getElementById('hySp2').onclick=function(){ setHybridType('sp2'); };
+  document.getElementById('hySp3').onclick=function(){ setHybridType('sp3'); };
+  document.getElementById('hyAll').onclick=function(){ setHybridShow('all'); };
+  document.getElementById('hyOne').onclick=function(){ setHybridShow('one'); };
+
+  // ---------- point generation (generic) ----------
+  var pointCache = {}; // key -> points
+  function samplePointCloud(obj, n){
+    var pts = [];
+    var maxD = 0;
+    for(var i=0;i<1200;i++){
+      var x=(Math.random()*2-1)*obj.bound;
+      var y=(Math.random()*2-1)*obj.bound;
+      var z=(Math.random()*2-1)*obj.bound;
+      var d=densForObj(obj,x,y,z);
+      if(d>maxD) maxD=d;
+    }
+    if(maxD<=0) maxD=1;
+    var tries=0, limit=n*70;
+    while(pts.length<n && tries<limit){
+      tries++;
+      var x=(Math.random()*2-1)*obj.bound;
+      var y=(Math.random()*2-1)*obj.bound;
+      var z=(Math.random()*2-1)*obj.bound;
+      var d=densForObj(obj,x,y,z);
+      var p = d/maxD;
+      var accept = Math.pow(p, 0.55);
+      if(Math.random() < accept){
+        var a = 0.12 + 0.75*Math.min(1, Math.pow(p,0.5));
+        pts.push({x:x,y:y,z:z,a:a});
+      }
+    }
+    var guard=0;
+    while(pts.length<n && guard<limit){
+      guard++;
+      var x=(Math.random()*2-1)*obj.bound, y=(Math.random()*2-1)*obj.bound, z=(Math.random()*2-1)*obj.bound;
+      var d=densForObj(obj,x,y,z), p=d/maxD;
+      if(Math.random() < Math.pow(p,0.55)) pts.push({x:x,y:y,z:z,a:0.25});
+    }
+    return pts;
+  }
+  function sampleSurface(obj, n){
+    var pts=[];
+    var maxD=0;
+    for(var i=0;i<1200;i++){
+      var x=(Math.random()*2-1)*obj.bound,y=(Math.random()*2-1)*obj.bound,z=(Math.random()*2-1)*obj.bound;
+      var d=densForObj(obj,x,y,z); if(d>maxD) maxD=d;
+    }
+    if(maxD<=0) maxD=1;
+    var frac = (obj.type==='s') ? 0.12 : 0.10;
+    var target = maxD * frac;
+    var band = target * 0.35;
+    var tries=0, limit=n*140;
+    while(pts.length<n && tries<limit){
+      tries++;
+      var x=(Math.random()*2-1)*obj.bound;
+      var y=(Math.random()*2-1)*obj.bound;
+      var z=(Math.random()*2-1)*obj.bound;
+      var d=densForObj(obj,x,y,z);
+      if(Math.abs(d-target) <= band){ pts.push({x:x,y:y,z:z,a:0.85}); }
+    }
+    var band2 = target*0.8;
+    while(pts.length<n && tries<limit*2){
+      tries++;
+      var x=(Math.random()*2-1)*obj.bound,y=(Math.random()*2-1)*obj.bound,z=(Math.random()*2-1)*obj.bound;
+      var d=densForObj(obj,x,y,z);
+      if(Math.abs(d-target) <= band2){ pts.push({x:x,y:y,z:z,a:0.75}); }
+    }
+    return pts;
+  }
+  function buildPointsForObj(obj, mode){
+    var key = obj.id+'|'+mode+'|'+qualityTier();
+    if(pointCache[key]) return pointCache[key];
+    var n = (mode==='cloud') ? (obj.cloudN||5000) : (obj.surfN||3000);
+    if(qualityTier()==='m') n = Math.floor(n*0.6);
+    var pts = (mode==='cloud') ? samplePointCloud(obj,n) : sampleSurface(obj,n);
+    pointCache[key]=pts;
+    return pts;
+  }
+  function buildAllPoints(){
+    if(state.scene==='atomic'){
+      ORBITALS.forEach(function(o){ if(state.selected[o.id]) buildPointsForObj(o,state.mode); });
+    } else if(state.scene==='bond'){
+      var p = BOND_PRESETS[state.bondPreset];
+      var oa = ORB_MAP[p.a], ob = ORB_MAP[p.b];
+      buildPointsForObj(oa,state.mode);
+      if(ob.id!==oa.id) buildPointsForObj(ob,state.mode);
+    } else if(state.scene==='hybrid'){
+      var h = HYBRIDS[state.hybridType];
+      h.items.forEach(function(it){ buildPointsForObj(it,state.mode); });
+    }
+  }
+
+  function getRenderInstances(){
+    var list = [];
+    if(state.scene==='atomic'){
+      var splitT = state.split;
+      ORBITALS.forEach(function(o){
+        if(!state.selected[o.id]) return;
+        var off = (o.type==='s') ? sOffset(o.id, splitT) : splitOffset(o.id, splitT);
+        var ox=off[0], oy=off[1], oz=off[2];
+        if(o.type==='s' && splitT>0){
+          if(o.id==='2s'){ ox += 2.2*splitT; oy += 0.5*splitT; }
+          if(o.id==='3s'){ ox += -3.2*splitT; oy += -0.8*splitT; }
+        }
+        list.push({obj:o, pts:buildPointsForObj(o,state.mode), ox:ox, oy:oy, oz:oz, color:o.color, alphaMul:1});
+      });
+    } else if(state.scene==='bond'){
+      var p = BOND_PRESETS[state.bondPreset];
+      var oa = ORB_MAP[p.a], ob = ORB_MAP[p.b];
+      var t = clamp(state.bondDist,0.2,1.0);
+      var sep = lerp(3.0, 12.0, t);
+      list.push({obj:oa, pts:buildPointsForObj(oa,state.mode), ox:-sep/2, oy:0, oz:0, color:p.colorA, alphaMul:1});
+      list.push({obj:ob, pts:buildPointsForObj(ob,state.mode), ox: sep/2, oy:0, oz:0, color:p.colorB, alphaMul:1});
+    } else if(state.scene==='hybrid'){
+      var h = HYBRIDS[state.hybridType];
+      var items = (state.hybridShow==='all') ? h.items : [h.items[state.hybridPick] || h.items[0]];
+      items.forEach(function(it){
+        list.push({obj:it, pts:buildPointsForObj(it,state.mode), ox:0, oy:0, oz:0, color:it.color, alphaMul:1});
+      });
+    }
+    return list;
+  }
+
   function splitOffset(id, t){
-    // t=0 combined (concentric). t=1 separated (teaching exploded view).
-    var s = t * 4.2; // spread scale
+    var s = t * 4.2;
     switch(id){
-      case '1s': return [0,0,0];
-      case '2s': return [0, -0.0*s, 0]; // keep concentric layering visually by slight none; separation via scale rings handled by radius
-      case '3s': return [0, 0.0*s, 0];
       case '2px': return [ 1.8*s, 0, 0];
       case '2py': return [ 0, 1.8*s, 0];
       case '2pz': return [ 0, 0, 1.8*s];
@@ -393,111 +757,11 @@
       default: return [0,0,0];
     }
   }
-  // s 轨道：组合时保持同心（1s⊂2s⊂3s）；分立时做轻微教学位移，便于分辨层次（非真实空间位置）。
   function sOffset(id,t){
     if(id==='1s') return [0,0,0];
     if(id==='2s') return [0, 0.9*t, 0.9*t];
     if(id==='3s') return [0, -1.8*t, -1.8*t];
     return [0,0,0];
-  }
-
-  // ---------- point generation (density-weighted) ----------
-  var pointCache = {}; // key: id|mode -> [{x,y,z,a}]
-  function randn(){
-    // Box-Muller
-    var u=0,v=0; while(u===0) u=Math.random(); while(v===0) v=Math.random();
-    return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v);
-  }
-  function samplePointCloud(o, n){
-    var pts = [];
-    // estimate max density by sampling
-    var maxD = 0;
-    for(var i=0;i<1200;i++){
-      var x=(Math.random()*2-1)*o.bound;
-      var y=(Math.random()*2-1)*o.bound;
-      var z=(Math.random()*2-1)*o.bound;
-      var d=dens(o,x,y,z);
-      if(d>maxD) maxD=d;
-    }
-    if(maxD<=0) maxD=1;
-    // rejection sampling; bias acceptance by density (so denser => more points)
-    var tries=0, limit=n*60;
-    while(pts.length<n && tries<limit){
-      tries++;
-      var x=(Math.random()*2-1)*o.bound;
-      var y=(Math.random()*2-1)*o.bound;
-      var z=(Math.random()*2-1)*o.bound;
-      var d=dens(o,x,y,z);
-      var p = d/maxD;
-      // boost mid densities a bit for visibility
-      var accept = Math.pow(p, 0.55);
-      if(Math.random() < accept){
-        // alpha scaled by density
-        var a = 0.12 + 0.75*Math.min(1, Math.pow(p,0.5));
-        pts.push({x:x,y:y,z:z,a:a});
-      }
-    }
-    // fallback fill
-    while(pts.length<n){
-      var x=(Math.random()*2-1)*o.bound, y=(Math.random()*2-1)*o.bound, z=(Math.random()*2-1)*o.bound;
-      var d=dens(o,x,y,z); var p=d/maxD;
-      if(Math.random() < Math.pow(p,0.55)) pts.push({x:x,y:y,z:z,a:0.25});
-    }
-    return pts;
-  }
-
-  function sampleSurface(o, n){
-    // sample points near a target isodensity (contour shell)
-    var pts=[];
-    // find max
-    var maxD=0;
-    for(var i=0;i<1200;i++){
-      var x=(Math.random()*2-1)*o.bound,y=(Math.random()*2-1)*o.bound,z=(Math.random()*2-1)*o.bound;
-      var d=dens(o,x,y,z); if(d>maxD) maxD=d;
-    }
-    if(maxD<=0) maxD=1;
-    // pick iso as fraction of max (tuned per type for nice shape)
-    var frac = (o.type==='s') ? 0.12 : 0.10;
-    var target = maxD * frac;
-    var band = target * 0.35;
-    var tries=0, limit=n*120;
-    while(pts.length<n && tries<limit){
-      tries++;
-      var x=(Math.random()*2-1)*o.bound;
-      var y=(Math.random()*2-1)*o.bound;
-      var z=(Math.random()*2-1)*o.bound;
-      var d=dens(o,x,y,z);
-      if(Math.abs(d-target) <= band){
-        pts.push({x:x,y:y,z:z,a:0.85});
-      }
-    }
-    // if not enough (e.g. some d lobes thin), relax band
-    var band2 = target*0.8;
-    while(pts.length<n && tries<limit*2){
-      tries++;
-      var x=(Math.random()*2-1)*o.bound,y=(Math.random()*2-1)*o.bound,z=(Math.random()*2-1)*o.bound;
-      var d=dens(o,x,y,z);
-      if(Math.abs(d-target) <= band2){ pts.push({x:x,y:y,z:z,a:0.75}); }
-    }
-    return pts;
-  }
-
-  function qualityTier(){
-    return window.innerWidth < 900 ? 'm' : 'd';
-  }
-  function buildPointsFor(o, mode){
-    var key=o.id+'|'+mode+'|'+qualityTier();
-    if(pointCache[key]) return pointCache[key];
-    var n = (mode==='cloud') ? o.cloudN : o.surfN;
-    // scale down for mobile
-    if(qualityTier()==='m') n = Math.floor(n * 0.6);
-    var pts = (mode==='cloud') ? samplePointCloud(o,n) : sampleSurface(o,n);
-    pointCache[key]=pts;
-    return pts;
-  }
-  function buildAllPoints(){
-    // lazy-build only selected orbitals for faster first paint
-    ORBITALS.forEach(function(o){ if(state.selected[o.id]) buildPointsFor(o, state.mode); });
   }
 
   // ---------- rendering ----------
@@ -516,7 +780,6 @@
   function rotY(x,y,z,a){ var ca=Math.cos(a), sa=Math.sin(a); return [ca*x + sa*z, y, -sa*x + ca*z]; }
   function rotXf(x,y,z,a){ var ca=Math.cos(a), sa=Math.sin(a); return [x, ca*y - sa*z, sa*y + ca*z]; }
   function project(x,y,z){
-    // camera distance
     var cam = 28 / state.zoom;
     var fov = 420 * DPR * state.zoom;
     var zz = z + cam;
@@ -524,59 +787,47 @@
     var s = fov / zz;
     return [W/2 + x*s, H/2 - y*s, zz, s];
   }
+  function projectRot(x,y,z){
+    var r1 = rotY(x,y,z,state.rotY);
+    var r2 = rotXf(r1[0],r1[1],r1[2],state.rotX);
+    return project(r2[0]*0.6, r2[1]*0.6, r2[2]*0.6);
+  }
 
   function draw(){
     ctx.setTransform(1,0,0,1,0,0);
     ctx.clearRect(0,0,W,H);
-    // subtle vignette background
     var g = ctx.createRadialGradient(W*0.5,H*0.45, W*0.05, W*0.5,H*0.5, W*0.7);
     g.addColorStop(0,'#18224a');
     g.addColorStop(1,'#0b1020');
     ctx.fillStyle=g; ctx.fillRect(0,0,W,H);
 
-    var selected = ORBITALS.filter(function(o){ return state.selected[o.id]; });
-    if(selected.length===0){
+    var instances = getRenderInstances();
+    if(instances.length===0){
       ctx.fillStyle='#c9d6ff'; ctx.font=(16*DPR)+'px Microsoft YaHei'; ctx.textAlign='center';
-      ctx.fillText('请在右侧勾选至少 1 个轨道', W/2, H/2);
+      ctx.fillText(state.scene==='atomic' ? '???????? 1 ???' : '???????', W/2, H/2);
       return;
     }
 
-    // collect points
     var all = [];
-    var splitT = state.split;
-    // 组合(t=0)：s 轨道同心嵌套(1s⊂2s⊂3s)；分立(t>0)：对 s 轨道做轻微教学位移，便于分辨层次
-    for(var oi=0; oi<selected.length; oi++){
-      var o = selected[oi];
-      var pts = buildPointsFor(o, state.mode);
-      var off = (o.type==='s') ? sOffset(o.id, splitT) : splitOffset(o.id, splitT);
-      var ox=off[0], oy=off[1], oz=off[2];
-      // s 轨道在分立时额外轻微拉开（教学展示，非真实空间位置）
-      if(o.type==='s' && splitT>0){
-        if(o.id==='2s'){ ox += 2.2*splitT; oy += 0.5*splitT; }
-        if(o.id==='3s'){ ox += -3.2*splitT; oy += -0.8*splitT; }
-      }
-      var col = o.color;
+    var total = instances.length;
+    for(var ii=0; ii<instances.length; ii++){
+      var inst = instances[ii];
+      var pts = inst.pts;
       var step = 1;
-      // performance: skip some points when many selected or when interacting
-      var totalSel = selected.length;
-      if(totalSel>6) step = 2;
-      if(totalSel>9) step = 3;
+      if(total>6) step = 2;
+      if(total>9) step = 3;
       if(state.dragging || state.pinching) step = Math.max(step, 3);
       for(var i=0;i<pts.length;i+=step){
         var p = pts[i];
-        var x=p.x+ox, y=p.y+oy, z=p.z+oz;
+        var x=p.x+inst.ox, y=p.y+inst.oy, z=p.z+inst.oz;
         var r1 = rotY(x,y,z,state.rotY);
         var r2 = rotXf(r1[0],r1[1],r1[2],state.rotX);
-        all.push({x:r2[0], y:r2[1], z:r2[2], a:p.a, cr:col[0], cg:col[1], cb:col[2], type:o.type, id:o.id});
+        all.push({x:r2[0], y:r2[1], z:r2[2], a:p.a*inst.alphaMul, cr:inst.color[0], cg:inst.color[1], cb:inst.color[2]});
       }
     }
-
-    // depth sort back-to-front
     all.sort(function(a,b){ return a.z - b.z; });
 
-    // draw points
     if(state.mode==='cloud'){
-      // use normal alpha blending to keep "density = opacity/stacking" readable (avoid whiteout from additive blending)
       ctx.globalCompositeOperation = 'source-over';
       for(var i=0;i<all.length;i++){
         var p=all[i];
@@ -586,7 +837,6 @@
         if(size < 0.8) size=0.8;
         if(size > 3.2*DPR) size=3.2*DPR;
         var alpha = p.a * (state.dragging?0.28:0.38);
-        // depth fade (front slightly brighter)
         var depthFade = 0.55 + 0.45 * (1 / (1 + Math.exp(-(p.z)*0.06)));
         alpha *= depthFade;
         if(alpha>0.85) alpha=0.85;
@@ -594,7 +844,6 @@
         ctx.fillRect(pr[0], pr[1], size, size);
       }
     } else {
-      // surface: draw as slightly larger opaque-ish points, no additive
       ctx.globalCompositeOperation = 'source-over';
       for(var i=0;i<all.length;i++){
         var p=all[i];
@@ -603,7 +852,6 @@
         var size = (state.dragging?1.8:2.2) * DPR * (pr[3]/(260*DPR)) * 18;
         if(size < 1.0) size=1.0;
         if(size > 3.6*DPR) size=3.6*DPR;
-        // simple shading by depth
         var shade = 0.55 + 0.45 * (1 / (1 + Math.exp(-(p.z)*0.08)));
         var rr=Math.round(p.cr*255*shade), gg=Math.round(p.cg*255*shade), bb=Math.round(p.cb*255*shade);
         var alpha = 0.82 * p.a;
@@ -614,15 +862,24 @@
       }
     }
 
-    // draw nucleus
-    drawNucleus();
+    // nuclei
+    if(state.scene==='bond'){
+      var pB = BOND_PRESETS[state.bondPreset];
+      var t = clamp(state.bondDist,0.2,1.0);
+      var sep = lerp(3.0, 12.0, t);
+      drawNucleusAt(-sep/2,0,0, 'A');
+      drawNucleusAt(sep/2,0,0, 'B');
+      drawBondLabel(sep);
+    } else {
+      drawNucleusAt(0,0,0, null);
+    }
 
-    // axes
     if(state.showAxes) drawAxes();
+    if(state.scene==='hybrid') drawHybridAngleHint();
   }
 
-  function drawNucleus(){
-    var p = project(0,0,0);
+  function drawNucleusAt(x,y,z,label){
+    var p = projectRot(x,y,z);
     var r = 5*DPR*state.zoom;
     var grd = ctx.createRadialGradient(p[0]-r*0.3,p[1]-r*0.3,r*0.2, p[0],p[1],r);
     grd.addColorStop(0,'#fff6d0');
@@ -632,16 +889,52 @@
     ctx.beginPath(); ctx.arc(p[0],p[1],r,0,Math.PI*2); ctx.fill();
     ctx.fillStyle='#fff3c0';
     ctx.beginPath(); ctx.arc(p[0],p[1],Math.max(1.5, r*0.35),0,Math.PI*2); ctx.fill();
+    if(label){
+      ctx.fillStyle='#dce7ff';
+      ctx.font=(11*DPR)+'px Microsoft YaHei';
+      ctx.textAlign='center'; ctx.textBaseline='top';
+      ctx.fillText(label, p[0], p[1]+r+3*DPR);
+    }
+  }
+
+  function drawBondLabel(sep){
+    var pB = BOND_PRESETS[state.bondPreset];
+    var left = projectRot(-sep/2,0,0);
+    var right = projectRot(sep/2,0,0);
+    // bond axis line
+    ctx.save();
+    ctx.strokeStyle='rgba(255,220,140,0.45)';
+    ctx.lineWidth=1.5*DPR;
+    ctx.setLineDash([6*DPR,5*DPR]);
+    ctx.beginPath(); ctx.moveTo(left[0],left[1]); ctx.lineTo(right[0],right[1]); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+    // label
+    var mid = {x:(left[0]+right[0])/2, y:(left[1]+right[1])/2};
+    var text = (pB.type==='sigma') ? '? ????????' : '? ????????';
+    ctx.font = 'bold '+(14*DPR)+'px Microsoft YaHei';
+    ctx.textAlign='center'; ctx.textBaseline='bottom';
+    ctx.fillStyle='rgba(0,0,0,0.45)';
+    var w = ctx.measureText(text).width;
+    ctx.fillRect(mid.x-w/2-8*DPR, mid.y-22*DPR, w+16*DPR, 20*DPR);
+    ctx.fillStyle='#ffe9a6';
+    ctx.fillText(text, mid.x, mid.y-5*DPR);
+
+    // overlap hint
+    var hint = (state.bondDist < 0.45) ? '???????????' : (state.bondDist < 0.7 ? '????' : '?????????');
+    ctx.font = (12*DPR)+'px Microsoft YaHei';
+    ctx.fillStyle='#cfe3ff';
+    ctx.textBaseline='top';
+    ctx.fillText(hint, mid.x, mid.y+8*DPR);
   }
 
   function drawAxes(){
-    var L = 10.5; // axis length in model units
+    var L = 10.5;
     var axes = [
-      {v:[L,0,0], color:'#ff5a5a', label:'X', sub:'pₓ'},
-      {v:[0,L,0], color:'#f2c84b', label:'Y', sub:'pᵧ'},
-      {v:[0,0,L], color:'#59e38c', label:'Z', sub:'p_z'}
+      {v:[L,0,0], color:'#ff5a5a', label:'X'},
+      {v:[0,L,0], color:'#f2c84b', label:'Y'},
+      {v:[0,0,L], color:'#59e38c', label:'Z'}
     ];
-    // draw negative faint lines too
     var neg = [
       {v:[-L*0.35,0,0], color:'rgba(255,90,90,0.25)'},
       {v:[0,-L*0.35,0], color:'rgba(242,200,75,0.25)'},
@@ -654,7 +947,6 @@
       var p1 = projectRot(a.v[0],a.v[1],a.v[2]);
       ctx.strokeStyle=a.color; ctx.beginPath(); ctx.moveTo(p0[0],p0[1]); ctx.lineTo(p1[0],p1[1]); ctx.stroke();
     }
-    // axes sorted by depth for label placement (draw lines then labels)
     for(var i=0;i<axes.length;i++){
       var a=axes[i];
       var p0 = projectRot(0,0,0);
@@ -662,7 +954,6 @@
       ctx.strokeStyle=a.color;
       ctx.lineWidth = 2*DPR;
       ctx.beginPath(); ctx.moveTo(p0[0],p0[1]); ctx.lineTo(p1[0],p1[1]); ctx.stroke();
-      // arrow head
       var dx=p1[0]-p0[0], dy=p1[1]-p0[1]; var len=Math.sqrt(dx*dx+dy*dy)+1e-6;
       var ux=dx/len, uy=dy/len;
       var ah=8*DPR;
@@ -672,21 +963,18 @@
       ctx.lineTo(p1[0]-ux*ah+uy*ah*0.45, p1[1]-uy*ah-ux*ah*0.45);
       ctx.closePath(); ctx.fillStyle=a.color; ctx.fill();
 
-      // label
       ctx.font = 'bold '+(14*DPR)+'px Microsoft YaHei, sans-serif';
       ctx.fillStyle=a.color;
       ctx.textAlign='center'; ctx.textBaseline='middle';
       var lx=p1[0]+ux*14*DPR, ly=p1[1]+uy*14*DPR;
       ctx.fillText(a.label, lx, ly);
 
-      // highlight if corresponding p orbital selected
       var pmap = {X:'2px', Y:'2py', Z:'2pz'};
-      if(state.selected[pmap[a.label]]){
+      if(state.scene==='atomic' && state.selected[pmap[a.label]]){
         ctx.font = (12*DPR)+'px Microsoft YaHei, sans-serif';
         ctx.fillStyle=a.color;
-        var sub = (a.label==='X')?'pₓ':(a.label==='Y'?'pᵧ':'p_z');
+        var sub = (a.label==='X')?'p?':(a.label==='Y'?'p?':'p_z');
         ctx.fillText(sub, lx, ly+16*DPR);
-        // glow line
         ctx.save();
         ctx.strokeStyle=a.color; ctx.globalAlpha=0.25; ctx.lineWidth=6*DPR;
         ctx.beginPath(); ctx.moveTo(p0[0],p0[1]); ctx.lineTo(p1[0],p1[1]); ctx.stroke();
@@ -694,10 +982,63 @@
       }
     }
   }
-  function projectRot(x,y,z){
-    var r1 = rotY(x,y,z,state.rotY);
-    var r2 = rotXf(r1[0],r1[1],r1[2],state.rotX);
-    return project(r2[0]*0.6, r2[1]*0.6, r2[2]*0.6);
+
+  function drawHybridAngleHint(){
+    var h = HYBRIDS[state.hybridType];
+    var txt = h.name + '  ?? ' + h.angle;
+    ctx.font = 'bold '+(14*DPR)+'px Microsoft YaHei';
+    ctx.textAlign='left'; ctx.textBaseline='top';
+    ctx.fillStyle='rgba(0,0,0,0.35)';
+    var w = ctx.measureText(txt).width;
+    ctx.fillRect(12*DPR, H-42*DPR, w+16*DPR, 24*DPR);
+    ctx.fillStyle='#dff1ff';
+    ctx.fillText(txt, 20*DPR, H-38*DPR);
+
+    // draw angle arc for sp/sp2 in plane, simple indicator
+    if(state.hybridType==='sp2' && state.hybridShow==='all'){
+      drawAngleArc([0,0,0],[1,0,0],[-0.5,Math.sqrt(3)/2,0], 2.6, '120?');
+    } else if(state.hybridType==='sp' && state.hybridShow==='all'){
+      // show 180 line
+      var a = projectRot(-4,0,0), b = projectRot(4,0,0);
+      ctx.save(); ctx.strokeStyle='rgba(255,233,166,0.7)'; ctx.lineWidth=1.5*DPR;
+      ctx.beginPath(); ctx.moveTo(a[0],a[1]); ctx.lineTo(b[0],b[1]); ctx.stroke(); ctx.restore();
+    } else if(state.hybridType==='sp3' && state.hybridShow==='all'){
+      // show one angle between dir1 and dir2
+      drawAngleArc([0,0,0],[1,1,1],[1,-1,-1], 2.4, '109.5?');
+    }
+  }
+  function drawAngleArc(origin, v1, v2, radius, label){
+    // draw polyline arc in 3D projected
+    function norm(v){ var l=Math.sqrt(v[0]*v[0]+v[1]*v[1]+v[2]*v[2])||1; return [v[0]/l,v[1]/l,v[2]/l]; }
+    v1=norm(v1); v2=norm(v2);
+    var dot = v1[0]*v2[0]+v1[1]*v2[1]+v1[2]*v2[2];
+    var ang = Math.acos(clamp(dot,-1,1));
+    var steps=24;
+    ctx.save();
+    ctx.strokeStyle='rgba(255,233,166,0.85)'; ctx.lineWidth=1.5*DPR;
+    ctx.beginPath();
+    for(var i=0;i<=steps;i++){
+      var t=i/steps;
+      // slerp
+      var s = Math.sin(ang)||1;
+      var a = Math.sin((1-t)*ang)/s;
+      var b = Math.sin(t*ang)/s;
+      var x = origin[0] + (a*v1[0]+b*v2[0])*radius;
+      var y = origin[1] + (a*v1[1]+b*v2[1])*radius;
+      var z = origin[2] + (a*v1[2]+b*v2[2])*radius;
+      var p = projectRot(x,y,z);
+      if(i===0) ctx.moveTo(p[0],p[1]); else ctx.lineTo(p[0],p[1]);
+    }
+    ctx.stroke();
+    // label
+    var midT=0.5; var sA=Math.sin(ang)||1; var aa=Math.sin((1-midT)*ang)/sA; var bb=Math.sin(midT*ang)/sA;
+    var mx = origin[0]+(aa*v1[0]+bb*v2[0])*(radius+0.9);
+    var my = origin[1]+(aa*v1[1]+bb*v2[1])*(radius+0.9);
+    var mz = origin[2]+(aa*v1[2]+bb*v2[2])*(radius+0.9);
+    var mp=projectRot(mx,my,mz);
+    ctx.fillStyle='#ffe9a6'; ctx.font=(12*DPR)+'px Microsoft YaHei'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(label, mp[0], mp[1]);
+    ctx.restore();
   }
 
   // ---------- interaction ----------
@@ -747,7 +1088,6 @@
     if(pointers.size<2) state.pinching=false;
     if(pointers.size===0){ state.dragging=false; canvas.classList.remove('dragging'); scheduleRender(); }
     else if(pointers.size===1){
-      // switch to drag with remaining pointer
       state.dragging=true; state.pinching=false;
       pointers.forEach(function(v){ state.lastX=v.x; state.lastY=v.y; });
     }
@@ -757,8 +1097,6 @@
   canvas.addEventListener('pointerup', pointerUp);
   canvas.addEventListener('pointercancel', pointerUp);
   canvas.addEventListener('pointerleave', function(e){ if(e.pointerType==='mouse' && e.buttons===0) pointerUp(e); });
-
-  // wheel zoom
   canvas.addEventListener('wheel', function(e){
     e.preventDefault();
     var delta = -e.deltaY;
@@ -767,9 +1105,34 @@
     state.zoom = Math.max(0.4, Math.min(3.5, state.zoom));
     scheduleRender();
   }, {passive:false});
-
-  // prevent touch scroll on canvas
   document.getElementById('viewWrap').addEventListener('touchmove', function(e){ e.preventDefault(); }, {passive:false});
+
+  // ---------- controls (axis/fullscreen/reset) ----------
+  var axisBtn = document.getElementById('toggleAxis');
+  axisBtn.onclick=function(){ state.showAxes=!state.showAxes; axisBtn.classList.toggle('active',state.showAxes); axisBtn.textContent=state.showAxes?'?????':'?????'; scheduleRender(); };
+  document.getElementById('resetView').onclick=function(){ state.rotX=-0.55; state.rotY=0.75; state.zoom=1.0; scheduleRender(); };
+  var fullBtn = document.getElementById('fullBtn');
+  fullBtn.onclick=function(){
+    var el = document.getElementById('viewWrap');
+    if(!document.fullscreenElement && !document.webkitFullscreenElement){
+      (el.requestFullscreen||el.webkitRequestFullscreen||function(){}).call(el);
+    } else {
+      (document.exitFullscreen||document.webkitExitFullscreen||function(){}).call(document);
+    }
+  };
+  function onFullChange(){
+    var fs = document.fullscreenElement || document.webkitFullscreenElement;
+    fullBtn.textContent = fs ? '????' : '????';
+    resize();
+  }
+  document.addEventListener('fullscreenchange', onFullChange);
+  document.addEventListener('webkitfullscreenchange', onFullChange);
+
+  function updateBadges(){
+    var n=0; ORBITALS.forEach(function(o){ if(state.selected[o.id]) n++; });
+    selBadge.textContent = '???'+n+' ?';
+    sceneBadge.textContent = '???' + (state.scene==='atomic'?'????':(state.scene==='bond'?'? / ? ??':'sp ??'));
+  }
 
   // ---------- render scheduling ----------
   var raf=null;
@@ -783,27 +1146,23 @@
     makeChecks();
     resize();
     updateBadges();
-    // 默认：s 层对比 + 电子云 + 组合（先设模式文案，再设预设并构建所需点）
-    state.mode = 'cloud';
-    document.getElementById('modeCloud').classList.add('active');
-    document.getElementById('modeSurface').classList.remove('active');
-    modeBadge.textContent = '电子云模型（点云）';
-    presetStatus.textContent='???1s / 2s / 3s ???????????????';
-    setPreset('s');
-    scheduleRender();
-
-    if(!ctx){ showMsg('当前浏览器不支持 Canvas 2D，无法显示。请使用新版 Chrome/Edge/Firefox 打开。'); }
+    setMode('cloud');
+    setPreset('s'); // builds selected atomic points
+    setBondPreset('ss');
+    refreshHybridUI();
+    setScene('atomic'); // default
+    // start bond animation when in bond scene
+    if(state.bondPlaying && !_bondTicking) requestAnimationFrame(tickBond);
+    if(!ctx){ showMsg('???????? Canvas 2D??????????? Chrome/Edge/Firefox ???'); }
   }
 
-  // rebuild on resize significantly for crispness
   var resizeTimer=null;
   window.addEventListener('resize', function(){
     clearTimeout(resizeTimer);
     resizeTimer=setTimeout(function(){ resize(); scheduleRender(); }, 80);
   });
 
-  // expose for debugging (optional)
-  window._orbitals = {ORBITALS:ORBITALS, state:state};
+  window._orbitals = {ORBITALS:ORBITALS, HYBRIDS:HYBRIDS, BOND_PRESETS:BOND_PRESETS, state:state};
 
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', init);
   else init();
